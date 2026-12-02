@@ -944,3 +944,167 @@ This additive pass records the subsequent design discussion. Explicitly approved
 - Maintain explicit open decisions: engine selection, exact stat scales, carrying formulas, hand-swap key, supported HUD resolutions, day length, calendar epoch and intercalation, sleep/time-skip policy, multiple-child succession policy, language evolution mechanics, detailed psychological model, AI scheduling budgets and release allocation.
 - This pass is documentation only. No gameplay source changes, runtime tests, historical source verification or R2 code inspection are claimed.
 
+## Seventh technical specification pass — communication, cultural continuity and social execution
+
+This pass expands approved emergent-culture and individual-NPC principles into proposed operational contracts. It does not finalize a language generator, a numerical social model, a political system or additional first-build features. The nine-person initial population and separate expansion plan remain unchanged. Earlier approved controls, HUD, physical construction and succession rules remain authoritative.
+
+### Communication as an embodied world activity
+
+- Conversation is an activity performed by existing people at particular times and locations, not an unrestricted interface to the world database. NPC-to-NPC and player-to-NPC conversations use the same semantic contracts even when their presentation differs.
+- A participant must have an available communication channel. Ordinary speech requires plausible proximity, audibility and attention. Gesture requires visibility. Later written correspondence and communications technology may extend reach, but do not retroactively give prehistoric characters remote messaging.
+- Proposed conversation lifecycle: initiation, attention or refusal, exchange, clarification, interruption, conclusion and optional follow-up. Participants can leave, be interrupted by physical needs or resume a previous topic later. No participant is compelled to answer merely because another person initiated dialogue.
+- A conversation session references participants, location, start and end time, channel, turns, addressed recipients and observed outcomes. Preserve speaker attribution. A bystander hearing a conversation is not necessarily an addressed participant and may hear only a fragment.
+- Distinguish a spoken request from an accepted commitment, and a commitment from completed action. An NPC promising to visit a neighbor does not become present at the neighbor's house until travel succeeds.
+- Allow the player to use ordinary natural-language dialogue rather than selecting exclusively from predetermined quest responses. The exact input interface, speech recognition and optional voice output are open. Text input is a reasonable first implementation.
+- Natural-language output is not authoritative execution. An utterance describing an object, claiming ownership or offering a gift must resolve through the existing entity and transaction systems before changing physical state.
+- Proposed conversation scheduler allows NPCs to choose conversation topics based on needs, relationships, current observations, unfinished plans and curiosity. Avoid making all conversations revolve around the player.
+- Acceptance: two NPCs initiate a conversation without player involvement; a distant character cannot hear ordinary speech; interruption preserves already communicated information; a promise does not teleport a person or transfer property; an NPC can decline to answer.
+
+### Language identity, vocabulary and comprehension
+
+- Language is acquired social knowledge. Ancestry, birthplace, physical appearance and lifestyle do not automatically determine what a person can understand. A child learns from actual exposure to speakers and other available channels.
+- Proposed language representation separates a language identity from its evolving variants, vocabulary, conventional meanings, grammar conventions and speech communities. The initial release may use translated natural-language dialogue with lightweight comprehension records rather than generating a complete linguistic system.
+- A vocabulary entry may refer to a physical entity, object category, action, location, person, abstract concept or cultural convention. Different words may refer to the same concept; the same word may have different meanings in different communities.
+- Keep a distinction between the engine's canonical entity or concept ID and the name used by an individual. A newly named river remains the same river. Renaming it does not duplicate terrain or invalidate existing physical references.
+- Proposed personal language record tracks languages encountered, familiarity, recognized vocabulary, comprehension uncertainty and sources of learning. Exact numerical scales are not approved. Familiarity can differ between speaking, understanding, reading and writing.
+- Translation into the player's selected UI language is a presentation convention. Do not treat translated English as evidence that the inhabitants historically speak English. A character's comprehension limits should remain visible where meaningful.
+- An unfamiliar word can be learned through context, demonstration, pointing, repetition or explicit explanation. A listener may initially associate it with the wrong object and later revise that association.
+- The first build need not expose invented words for every common object. It must preserve a path toward named language communities, individual learning and future divergence without requiring a destructive save migration.
+- Acceptance: two people can use different names for one object; a person can learn a new word without changing ancestry; a misunderstood word can be corrected; language familiarity survives succession and save/load.
+
+### Naming, dialects and linguistic divergence
+
+- Individuals and communities may name places, people, objects, techniques, events and traditions. Names can emerge through conversation and repeated use rather than requiring a player-controlled naming menu.
+- Proposed NameRecord stores referent ID, name form, language or convention, originator if known, first observed use, community scope, aliases and historical validity. An unknown origin must remain unknown rather than being invented to fill a field.
+- Multiple names for the same settlement or geographical feature may coexist. Residents, travelers and descendants may use different names. Map labels should follow the cartographer's knowledge or chosen convention, not automatically display every globally known alias.
+- Names can change after migration, political change, reinterpretation or ordinary linguistic evolution. Preserve previous names in historical records and artifacts. Do not rewrite an ancient inscription when a modern name changes.
+- Linguistic divergence is proposed as a gradual consequence of separated speech communities, repeated local innovations and limited contact. It should not occur simply because a group receives a new culture ID.
+- A group that leaves a settlement may retain much of its original vocabulary while developing new expressions for its environment and practices. Continued trade and family contact may maintain mutual intelligibility.
+- Language and culture remain independent relationships: a culture may use multiple languages, and different cultures may share one language. Neither is an exclusive ancestry classification.
+- Avoid requiring the AI model to invent a complete grammar every time a new dialect appears. A structured convention registry and selected lexical changes can support consistent early behavior, with deeper linguistic simulation added later.
+- Acceptance: renamed places retain stable identity; old and new map labels resolve to the same location; separated communities can develop different vocabulary; continued contact can transmit new terms; language change does not automatically create a new species or culture.
+
+### Misunderstanding, clarification and testimony
+
+- Communication is not a lossless database synchronization mechanism. A listener may receive incomplete information, misunderstand a metaphor, forget a detail or interpret a statement through existing beliefs.
+- Preserve what was actually said separately from what a recipient understood. Proposed records distinguish utterance, perceived content, interpreted claim, confidence, source and later correction.
+- A claim may concern an objective fact, personal belief, intention, prediction, rumor or fictional story. The system must not automatically promote every claim to verified world knowledge.
+- Example: a traveler says a settlement is beyond a river. A listener incorrectly assumes a different river. The listener's map knowledge may be wrong without moving the settlement itself. A later clarification or journey can correct the misunderstanding.
+- A person may ask follow-up questions, request a demonstration, consult another source or decline to believe a claim. Existing trust influences reception but does not guarantee truth.
+- Contradictory testimony can coexist. A historical event may have one authoritative occurrence record and several incompatible accounts. Characters can only access accounts they have encountered.
+- Do not use random corruption as the sole explanation for misunderstanding. Proposed interpretation factors include familiarity, attention, language competence, context, prior assumptions and ambiguity. Exact weighting remains open.
+- Acceptance: a rumor can spread without becoming a world fact; correction updates recipients rather than all people globally; contradictory accounts remain distinguishable; an NPC can admit uncertainty; dialogue never grants unauthorized access to private memories.
+
+### Teaching, demonstration and practical learning
+
+- Knowledge transfer must preserve the distinction between hearing that something exists, understanding a concept, learning a procedure and developing practical proficiency.
+- A knowledgeable teacher may explain, demonstrate, answer questions or supervise practice. A learner must have an opportunity to observe or understand the relevant information. Physical execution remains governed by materials, capability and existing crafting rules.
+- The Internal Crafting Tree remains the authority for conceptual prerequisites. The Recipe Book GUI displays learned instructions; the Crafting Book GUI is the physical assembly workspace. Teaching does not merge these interfaces or create a finished item.
+- Proposed learning record references learner, subject, source, exposure type, relevant prerequisites, current understanding and evidence of practice. Do not copy the teacher's entire skill or memory state.
+- A demonstration can reveal visible steps without conveying every hidden reason behind them. An explanation may provide conceptual understanding without practical competence. Repeated practice can improve execution independently of factual recall.
+- NPCs can teach one another without the player. Children can learn from parents, peers and unrelated community members. A learner may eventually become more proficient than the original teacher.
+- Teaching may require time and attention. A person occupied with an urgent activity may postpone instruction. A teacher can make mistakes or offer an incomplete explanation.
+- Proposed knowledge provenance supports independent rediscovery. Two people can learn the same technique separately without requiring a shared teacher or an invented historical connection.
+- Acceptance: teaching affects actual recipients only; a learner does not inherit the teacher's entire recipe collection; practice remains necessary where appropriate; a child can learn a skill from a neighbor; independent discoveries retain distinct origins.
+
+### Oral history, stories and collective memory
+
+- Oral history emerges from individuals recounting events they witnessed or learned about. It is not a globally synchronized narration of the world event log.
+- Proposed HistoricalAccount references narrator, subject, claimed participants, approximate time, source chain, narrative form and uncertainty. Preserve original testimony where available, with subsequent retellings linked rather than destructively replacing it.
+- Distinguish eyewitness memory, secondhand account, interpretation, legend and deliberate fiction. Characters may disagree about these categories. The engine retains the distinction between an actual recorded event and a claim about it.
+- Stories may be shortened, embellished, translated or combined with other stories. A recurring story can acquire cultural importance even when its historical accuracy is uncertain.
+- Example: a group remembers leaving a desert settlement as an act of independence, while residents remember it as abandonment. Descendants inherit different narratives without the engine declaring either interpretation universally accepted.
+- A tradition may survive while its founding explanation disappears. A later scholar may reconstruct part of its history through surviving testimony, artifacts or records. Rediscovery does not automatically reveal inaccessible authoritative facts.
+- Avoid preserving every conversation forever in full if performance becomes prohibitive. Proposed archival tiers retain significant events, source links and relevant summaries while allowing ordinary conversational detail to decay. Any compression must preserve consequential commitments and cultural provenance.
+- Acceptance: accounts survive the death of a narrator when transmitted; contradictory narratives coexist; a forgotten origin remains forgotten to current characters; rediscovery requires actual evidence; archive compression preserves significant causal links.
+
+### Writing, literacy and durable information
+
+- Writing is a future technological and cultural capability, not assumed universal at world initialization. The first build may use oral communication while reserving durable record interfaces.
+- A written record is a physical or otherwise persistent information-bearing object associated with a material instance, inscription or document. Its content, author if known, language, creation time and condition remain distinct from the carrier's physical properties.
+- Proposed progression allows marks, conventional symbols, accounting records and more elaborate writing systems to develop through cultural adoption. Exact invention prerequisites and historical timing remain open.
+- Literacy is individual learned capability. A person may speak a language without reading its script. Translation requires knowledge or assistance; encountering an inscription does not automatically unlock its content.
+- Documents can be copied, damaged, lost, traded, inherited or rediscovered. A copy retains its own physical identity and provenance. Editing a copy must not alter the original.
+- Written instructions can support learning but remain subject to comprehension and practical requirements. A historical document can describe a lost technique without instantly granting mastery.
+- A map, calendar, journal and inscription may share durable-information contracts while maintaining different interfaces and physical behavior. Later electronic records can extend these contracts without making earlier artifacts disappear.
+- Acceptance: a record outlives its author; an illiterate character cannot automatically read it; a copy and original remain distinct; a damaged record may be incomplete; historical names remain as originally recorded.
+
+### Cultural tradition lifecycle and lineage
+
+- A proposed practice, an adopted personal practice and an established community tradition are separate states. A single utterance does not automatically establish a culture-wide custom.
+- Proposed TraditionRecord includes identity, description, associated practices, origin evidence, current variants, participating people, communities, recurrence conditions and historical changes. Recurrence may depend on season, lunar phase, event or social convention.
+- Adoption is an individual process. A person may participate socially without accepting the underlying belief, accept a belief without attending every gathering, or reject a practice while remaining affiliated with the culture.
+- Cultural membership is not a package of mandatory beliefs. Maintain per-person affiliations, practices and interpretations separately. Group-level descriptions summarize observed patterns rather than overwriting individuals.
+- A variant may arise from deliberate reform, misunderstanding, local adaptation, translation, disagreement or migration. Link variants to known predecessors when evidence exists. Multiple predecessors are possible when traditions combine.
+- A tradition may become inactive, survive among a small minority or be revived. Do not delete its historical identity merely because current participation falls to zero.
+- Proposed lifecycle events include proposal, first practice, adoption, rejection, modification, transmission, lapse and revival. Exact thresholds for describing a practice as established remain undecided.
+- Acceptance: one person can propose a custom without universal adoption; a participant can disagree with its explanation; a variant preserves its lineage; inactive traditions remain historically discoverable; multiple cultures can share a practice.
+
+### Collective decisions, coordination and dissent
+
+- Collective action emerges from individual communication and decisions. A group is not a single AI actor that can silently override every member's intentions.
+- Proposed plan record includes proposer, objective, invited participants, responses, agreed timing, known dependencies, required resources and current execution status. Participants may accept, decline, defer, withdraw or propose changes.
+- Agreement does not guarantee feasibility. A planned journey may fail because of unavailable resources, weather, conflicting obligations or inability to reach the destination. Actual execution remains governed by world state.
+- Different cultures may develop different decision-making conventions, including informal consensus, recognized leaders or later formal institutions. These are proposed extensibility points, not approved first-build government mechanics.
+- A leader's instruction is a social event. It does not directly control another person's body or inventory. An NPC may follow, question or refuse according to relationships, beliefs and circumstances.
+- Group departure example: residents discuss dissatisfaction, agree on a possible move, gather their own belongings, coordinate a meeting, depart and establish a camp. Some remain behind or change their minds. Preserve individual movement and property ownership.
+- Collective plans may be revised after new information. An interrupted gathering or failed journey remains part of history rather than being erased because its objective was not achieved.
+- Acceptance: dissenting members remain independent; an agreed plan does not teleport participants; a failed plan can be reconsidered; resources are conserved; a group can form without player participation.
+
+### Social reputation, referrals and practical institutions
+
+- Reputation consists of attributed knowledge and opinions, not a single globally available score. A person's competence, reliability and beliefs may be perceived differently by different contacts.
+- Proposed ReputationClaim includes subject, observer or source, domain, evidence, confidence, timestamp and current interpretation. A referral may be based on direct experience or hearsay.
+- An NPC with a knowledge gap can identify possible contacts, ask for advice, receive a referral and travel to a plausible location. Preserve the Carlothme-Bheomion navigation scenario as a regression fixture.
+- A referred person may be absent, unwilling, mistaken or no longer capable of providing the expected help. The seeker may ask another contact or revise their opinion.
+- Repeated community reliance can produce informal social roles such as teacher, respected builder, elder or spiritual leader. Recognition may be local, contested or shared. No role grants automatic omniscience.
+- A durable institution may eventually emerge when recurring responsibilities, recognized procedures and collective resources persist beyond a single individual. This is a proposed future extension for schools, councils, markets and similar organizations, not a requirement to implement them in the first build.
+- Separate a role from the person occupying it. A teacher's death does not necessarily erase a community's teaching tradition. Successors must be recognized through the relevant cultural process rather than automatically inheriting every skill.
+- Acceptance: a referral can be traced to its source; an inaccurate reputation can be corrected; roles can emerge among NPCs; a community practice can survive its founder; no distant stranger receives global knowledge of the player's abilities.
+
+### Residence, migration and overlapping identities
+
+- Preserve independent relationships for residence, citizenship or settlement affiliation, household, culture, tribe, language community, occupation and mobile or settled lifestyle. None is a universal exclusive classification.
+- Moving to another settlement changes physical residence only when the person actually moves and establishes the relevant living arrangement. Cultural affiliation may remain unchanged or evolve through later interactions.
+- A person can live among a different culture, maintain their own customs, participate selectively in local traditions and introduce new practices through ordinary life.
+- Cultural influence is mediated by exposure, observation, relationships, teaching and adoption. The player has no special global influence multiplier. A single NPC can introduce an innovation with the same potential historical significance.
+- Material practices require physical implementation. A settlement adopting a new architectural style must construct or modify actual buildings. A cultural state update cannot replace the physical world.
+- Children may grow up with multiple influences and develop affiliations different from either parent. On succession, retain their actual affiliations and personal interpretations.
+- Proposed migration history records departure, arrival, temporary camps, residence changes and known motivations. Distinguish observed movement from a character's explanation of why it occurred.
+- Acceptance: a migrant retains personal identity; residence does not overwrite beliefs; multiple cultures coexist in one settlement; a mobile group can settle later; a child's cultural identity survives player control transfer.
+
+### Social simulation scheduling and bounded computation
+
+- The offline NPC model may assist conversation and interpretation, but persistent simulation cannot depend on every person generating unrestricted dialogue every frame. Separate event scheduling, deterministic state transitions and bounded inference work.
+- Proposed scheduler selects meaningful opportunities based on proximity, active commitments, needs, social relationships and recent events. A distant conversation may be represented by a structured exchange and retained significant claims rather than fully rendered speech.
+- Nearby and distant representations must produce compatible authoritative outcomes. An abstract conversation cannot transfer an item without the same ownership transaction or create an unsupported travel result.
+- Maintain individual context isolation. Retrieve relevant memories for the actual speaker and listener rather than combining all community memories into a shared prompt. Shared culture provides known conventions only where the individual has learned them.
+- Persist committed outcomes so a reload does not reroll a conversation, belief revision or cultural adoption. Uncommitted inference may be retried without duplicating events.
+- Proposed inference result schema separates utterance, perceived claim, proposed intention, requested action and confidence. Validate references and permissions against the world state. Model output is never an unrestricted mutation command.
+- If inference is delayed, retain pending activity and allow unrelated simulation to continue according to the documented clock policy. Do not silently invent completed conversations or overwrite individual memory with generic responses.
+- Diagnostics should identify conversation ID, participants, scheduling state, memory retrieval provenance, committed outcomes and unresolved actions without exposing private character knowledge through normal gameplay.
+- Acceptance: multiple NPC conversations preserve speaker identity; distant simulation conserves resources; reload does not duplicate adoption; pending inference does not fabricate completed actions; player interaction and NPC-only interaction use compatible contracts.
+
+### Proposed integrated regression and traceability register
+
+- COM-01: player asks an NPC about an unknown location; NPC expresses uncertainty or refers to a known contact rather than accessing global map knowledge.
+- COM-02: two NPCs independently initiate and conclude a conversation; only participants and plausible observers receive information.
+- COM-03: a conversation is interrupted by movement or an urgent need; already communicated claims persist and unfulfilled commitments remain pending.
+- LNG-01: two communities use different names for one river; maps and physical navigation resolve to the same entity.
+- LNG-02: a learner misunderstands a word, later receives clarification and revises only their own understanding.
+- EDU-01: an NPC teaches a recipe concept; the learner gains appropriate knowledge but no manufactured object or automatic mastery.
+- HIS-01: two accounts of a migration disagree; both persist with provenance while the authoritative movement history remains unchanged.
+- HIS-02: a written record survives its author, is copied and later read by a knowledgeable character; the original remains unchanged.
+- CUL-01: a proposed custom is adopted by some participants and rejected by others; culture does not overwrite individual beliefs.
+- CUL-02: a separated community develops a variant of a tradition; both variants retain lineage and distinct current practices.
+- CUL-03: a tradition lapses and is later rediscovered through a surviving record; current participants do not gain unsupported historical facts.
+- GRP-01: a collective migration plan includes acceptance, refusal and withdrawal; only actual travelers change location and resources remain conserved.
+- REP-01: Carlothme-Bheomion recommends a navigation teacher; seeker travels, asks a question and records the outcome with source attribution.
+- REP-02: a mistaken referral fails and is corrected through subsequent communication rather than global reputation replacement.
+- IDN-01: a child raised among multiple cultures develops a distinct identity; succession preserves their actual language, beliefs, skills and affiliations.
+- SIM-01: save and reload during a pending conversation; no duplicate turns, claims, transfers or adoption events.
+- SIM-02: compare active-region and distant-region execution of a controlled social scenario; authoritative outcomes satisfy the same invariants.
+- These identifiers are proposed traceability labels, not existing executable tests. Record implementation file, fixture, observed result and regression status when code exists.
+- Open decisions: depth of linguistic simulation, first-build dialogue interface, language seed conventions, comprehension representation, writing milestones, tradition recognition criteria, collective decision rules, archive retention, inference scheduling and UI presentation of uncertain knowledge.
+- This additive pass changes documentation only. No gameplay code, R2 implementation, runtime test or external historical verification is claimed.
+
