@@ -7,7 +7,10 @@ public readonly record struct Position(double X, double Y, double Z)
 {
     public bool IsFinite => double.IsFinite(X) && double.IsFinite(Y) && double.IsFinite(Z);
 }
-public sealed record Entity(Guid Id, string Asset, Position Position);
+public sealed record Entity(Guid Id, string Asset, Position Position)
+{
+    public Position Rotation { get; init; }
+}
 public sealed class Simulation
 {
     private readonly Dictionary<Guid, Entity> entities = new();
@@ -22,7 +25,7 @@ public sealed class Simulation
     public IReadOnlyList<Entity> Entities => entities.Values.OrderBy(e => e.Id).ToArray();
     public void Add(Entity entity)
     {
-        if (entity.Id == Guid.Empty || string.IsNullOrWhiteSpace(entity.Asset) || !entity.Position.IsFinite)
+        if (entity.Id == Guid.Empty || string.IsNullOrWhiteSpace(entity.Asset) || !entity.Position.IsFinite || !entity.Rotation.IsFinite)
             throw new ArgumentException("Invalid entity.");
         SpatialIndex.Validate(entity.Position);
         entities.Add(entity.Id, entity);
@@ -36,6 +39,11 @@ public sealed class Simulation
         var next = old with { Position = position };
         spatial.Move(old, next);
         entities[id] = next;
+    }
+    public void Rotate(Guid id, Position radians)
+    {
+        if (!radians.IsFinite) throw new ArgumentException("Invalid rotation.");
+        entities[id] = entities[id] with { Rotation = radians };
     }
     public bool Remove(Guid id)
     {
