@@ -43,6 +43,9 @@ public static class FoundationSmoke
                 new MeshVertex(Vector3.UnitY, Vector3.UnitZ, Vector2.UnitY)
             };
             var mesh = new MeshData(vertices, new[] {0,1,2});
+            var imported = ObjImporter.Read(new StringReader("v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nf -4 -3 -2 -1"));
+            if (imported.Indices.Count != 6 || imported.Vertices[0].Normal != Vector3.UnitZ)
+                throw new InvalidOperationException("OBJ import failed.");
             visuals.Register(new VisualAsset("test.stone", mesh, new SurfaceMaterial("test.surface", null, null)));
             var camera = new Camera(new Position(1000000000, 0, 0), 0, 0, MathF.PI/3, .1f, 1000);
             if (camera.Relative(new Position(1000000001,0,-2)) != new Vector3(1,0,-2) ||
