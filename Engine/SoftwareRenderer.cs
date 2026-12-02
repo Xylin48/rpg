@@ -29,15 +29,18 @@ public sealed class SoftwareRenderer : IRenderBackend
         {
             var origin = Camera.Relative(instance.Position);
             var mesh = instance.Visual.Mesh;
+            var r = instance.Rotation;
+            var rotation = Matrix4x4.CreateFromYawPitchRoll((float)(r.Y % (2*Math.PI)), (float)(r.X % (2*Math.PI)), (float)(r.Z % (2*Math.PI)));
+            var material = instance.Visual.Material;
             for (int i = 0; i < mesh.Indices.Count; i += 3)
             {
                 var polygon = new List<Vector4>(3);
                 for (int j = 0; j < 3; j++)
-                    polygon.Add(Vector4.Transform(new Vector4(mesh.Vertices[mesh.Indices[i+j]].Position + origin, 1), vp));
+                    polygon.Add(Vector4.Transform(new Vector4(Vector3.Transform(mesh.Vertices[mesh.Indices[i+j]].Position, rotation) + origin, 1), vp));
                 for (int plane = 0; plane < 6 && polygon.Count > 0; plane++)
                     polygon = Clip(polygon, plane);
                 for (int j = 1; j+1 < polygon.Count; j++)
-                    Raster(polygon[0], polygon[j], polygon[j+1]);
+                    Raster(polygon[0], polygon[j], polygon[j+1], material);
             }
         }
     }
@@ -64,7 +67,7 @@ public sealed class SoftwareRenderer : IRenderBackend
         (v.X/v.W*.5f+.5f)*Width, (.5f-v.Y/v.W*.5f)*Height, v.Z/v.W);
     private static float Edge(Vector3 a, Vector3 b, float x, float y) =>
         (b.X-a.X)*(y-a.Y)-(b.Y-a.Y)*(x-a.X);
-    private void Raster(Vector4 ca, Vector4 cb, Vector4 cc)
+    private void Raster(Vector4 ca, Vector4 cb, Vector4 cc, SurfaceMaterial material)
     {
         if (ca.W <= 0 || cb.W <= 0 || cc.W <= 0) return;
         var a=Screen(ca); var b=Screen(cb); var c=Screen(cc);
@@ -84,7 +87,7 @@ public sealed class SoftwareRenderer : IRenderBackend
             int p=y*Width+x;
             if(!float.IsFinite(z) || z<0 || z>1 || z>=depth[p]) continue;
             depth[p]=z;
-            pixels[p*3]=180; pixels[p*3+1]=170; pixels[p*3+2]=150;
+            pixels[p*3]=material.Red; pixels[p*3+1]=material.Green; pixels[p*3+2]=material.Blue;
         }
     }
     public byte[] CopyPixels() => (byte[])pixels.Clone();
