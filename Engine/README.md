@@ -1,0 +1,3 @@
+# Custom engine foundation
+
+Run the existing .NET project with `--engine-smoke` to exercise entity movement, fixed-step scheduling and JSON persistence. This is a headless foundation, not a playable build. The legacy World.cs remains uncalled for reference; legacy saves are not migrated or overwritten. No Unity runtime dependency. Rendering, physics, assets, input, spatial indexing and editor are subsequent engine work. The fixed 20 ms step is a smoke-test parameter, not an approved game-time conversion. Persisting the step configuration and transactional subsystem updates remain outstanding. Living Colors reuse requires inspection and compatibility review.
