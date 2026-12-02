@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Numerics;
 namespace LifeSim.Engine;
 public static class FoundationSmoke
 {
@@ -28,6 +29,21 @@ public static class FoundationSmoke
             if (loaded.WorldId != world.WorldId || loaded.Tick != 2 || loaded.Entities.Count != 1 ||
                 loaded.Entities[0] != world.Entities[0]) throw new InvalidOperationException("Round trip failed.");
             assets.Validate(loaded);
+            var visuals = new VisualCatalog(assets);
+            var vertices = new[] {
+                new MeshVertex(Vector3.Zero, Vector3.UnitZ, Vector2.Zero),
+                new MeshVertex(Vector3.UnitX, Vector3.UnitZ, Vector2.UnitX),
+                new MeshVertex(Vector3.UnitY, Vector3.UnitZ, Vector2.UnitY)
+            };
+            var mesh = new MeshData(vertices, new[] {0,1,2});
+            visuals.Register(new VisualAsset("test.stone", mesh, new SurfaceMaterial("test.surface", null, null)));
+            var scene = new RenderScene(visuals);
+            var frame = scene.Capture(loaded);
+            loaded.Move(id, new Position(2,2,3));
+            if (frame.Instances.Count != 1 || frame.Instances[0].EntityId != id ||
+                frame.Instances[0].Position != new Position(1,2,3) ||
+                scene.Capture(loaded).Instances[0].Position != new Position(2,2,3))
+                throw new InvalidOperationException("Render snapshot failed.");
             if (loaded.Query(new Position(0,0,0), new Position(4,4,4)).Count != 1 ||
                 !loaded.Remove(id) || loaded.Query(new Position(0,0,0), new Position(4,4,4)).Count != 0)
                 throw new InvalidOperationException("Spatial reload/removal failed.");
