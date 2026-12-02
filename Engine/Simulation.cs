@@ -11,6 +11,7 @@ public sealed record Entity(Guid Id, string Asset, Position Position);
 public sealed class Simulation
 {
     private readonly Dictionary<Guid, Entity> entities = new();
+    private readonly SpatialIndex spatial = new();
     public Guid WorldId { get; }
     public long Tick { get; private set; }
     public Simulation(Guid worldId, long tick = 0)
@@ -23,13 +24,32 @@ public sealed class Simulation
     {
         if (entity.Id == Guid.Empty || string.IsNullOrWhiteSpace(entity.Asset) || !entity.Position.IsFinite)
             throw new ArgumentException("Invalid entity.");
+        SpatialIndex.Validate(entity.Position);
         entities.Add(entity.Id, entity);
+        spatial.Add(entity);
     }
     public void Move(Guid id, Position position)
     {
         if (!position.IsFinite) throw new ArgumentException("Invalid position.");
-        entities[id] = entities[id] with { Position = position };
+        SpatialIndex.Validate(position);
+        var old = entities[id];
+        var next = old with { Position = position };
+        spatial.Move(old, next);
+        entities[id] = next;
     }
-    public bool Remove(Guid id) => entities.Remove(id);
+    public bool Remove(Guid id)
+    {
+        if (!entities.TryGetValue(id, out var entity)) return false;
+        spatial.Remove(entity); return entities.Remove(id);
+    }
+    public IReadOnlyList<Entity> Query(Position min, Position max)
+    {
+        if (!min.IsFinite || !max.IsFinite || min.X > max.X || min.Y > max.Y || min.Z > max.Z)
+            throw new ArgumentException("Invalid query bounds.");
+        return spatial.Candidates(min, max).Select(id => entities[id]).Where(e =>
+            e.Position.X >= min.X && e.Position.X <= max.X &&
+            e.Position.Y >= min.Y && e.Position.Y <= max.Y &&
+            e.Position.Z >= min.Z && e.Position.Z <= max.Z).OrderBy(e => e.Id).ToArray();
+    }
     internal void Advance() => Tick = checked(Tick + 1);
 }
