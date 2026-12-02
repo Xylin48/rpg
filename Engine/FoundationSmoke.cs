@@ -21,7 +21,13 @@ public static class FoundationSmoke
                 throw new InvalidOperationException("Spatial movement failed.");
             using (var host = new EngineHost(world, TimeSpan.FromMilliseconds(20)))
             {
-                host.Start(); world.Move(id, new Position(1, 2, 3)); host.Tick(); host.Tick();
+                host.Start(); world.Move(id, new Position(1, 2, 3));
+                var loop = new FixedStepLoop(host);
+                if (loop.Advance(TimeSpan.FromMilliseconds(45), 1) != 1 ||
+                    loop.Backlog != TimeSpan.FromMilliseconds(25) ||
+                    loop.Advance(TimeSpan.Zero, 2) != 1 ||
+                    loop.Backlog != TimeSpan.FromMilliseconds(5))
+                    throw new InvalidOperationException("Fixed step scheduling failed.");
             }
             var path = Path.Combine(directory, "world.json");
             WorldStore.Save(path, world);
@@ -37,6 +43,14 @@ public static class FoundationSmoke
             };
             var mesh = new MeshData(vertices, new[] {0,1,2});
             visuals.Register(new VisualAsset("test.stone", mesh, new SurfaceMaterial("test.surface", null, null)));
+            var camera = new Camera(new Position(1000000000, 0, 0), 0, 0, MathF.PI/3, .1f, 1000);
+            if (camera.Relative(new Position(1000000001,0,-2)) != new Vector3(1,0,-2) ||
+                Vector3.Transform(new Vector3(0,0,-2), camera.View()).Z >= 0 ||
+                camera.Projection(4f/3).M11 <= 0)
+                throw new InvalidOperationException("Camera math failed.");
+            var input = new InputFrame(new[]{"move"}, new[]{"move"}, Array.Empty<string>(), 2, -1);
+            if (!input.Held("move") || !input.Pressed("move") || input.Released("move"))
+                throw new InvalidOperationException("Input state failed.");
             var scene = new RenderScene(visuals);
             var frame = scene.Capture(loaded);
             loaded.Move(id, new Position(2,2,3));
