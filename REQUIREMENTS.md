@@ -651,3 +651,138 @@ This section is additive. Existing population counts and earlier requirements re
 - Expansion gates: additional assets, populated regions, family and group continuity, deeper ecology and historical institutions. Sequence remains subject to user review.
 - Track each requirement as confirmed, proposed, implemented, verified or deferred. A deferred mature-game feature must not be mistaken for a failed first-build requirement; a required first-build feature must not be silently deferred.
 - Engine, initial inventory capacity, exact interaction bindings, snapping tolerances, historical geography, final population targets and simulation budgets remain unresolved. No implementation or verification is claimed by this specification.
+
+
+## Fifth technical specification pass — operational contracts and failure semantics
+This additive pass proposes implementation-level contracts for the previously established game. It does not revise NPC counts, first-build scope, approved controls or navigation defaults. Suggested field names and algorithms are illustrative until engine and schema decisions are made.
+
+### Entity definitions, instances and composition
+- Separate reusable definitions from individual instances. A branch definition describes typical appearance, material and capabilities; an instance records the actual branch's dimensions, condition, location and history. Changing a definition must not silently erase instance-specific values.
+- Assign stable identifiers to people, objects, assemblies, containers, terrain regions and world records. Names and display labels are not identifiers. Never reuse an identifier for a different object after deletion.
+- Proposed instance record: entity ID, definition/version ID, world ID, creation timestamp, material composition, dimensions, mass, condition, location reference, transform, ownership reference and lifecycle status. Store optional capabilities separately rather than requiring every entity to implement every possible behavior.
+- Define location as a mutually exclusive state: world placement, held by person, contained in storage, constituent of composite, or retired/consumed. A composite may itself be held, stored or placed. Resolve effective world position through the parent chain when relevant.
+- A branch inside a bundle remains a constituent, not a second independent loose object. A bundle inside a larger assembly retains its constituent hierarchy. Prevent containment cycles and self-parenting.
+- Distinguish ownership, custody and physical location. A person carrying another person's basket has custody without automatically acquiring ownership. Ownership rules must be separate from collision and inventory eligibility.
+- Use explicit transformation provenance for manufactured objects. A material may change state while retaining identity, or be consumed into a new object with links to inputs, depending on the operation. Define this per transformation rather than arbitrarily changing identity.
+- Preserve actual instance appearance and condition through transitions. Picking up a weathered branch and dropping it should not instantiate a pristine replacement.
+- Proposed lifecycle states include active, contained, incorporated, consumed and removed. Historical records may reference retired objects without making them available for pickup.
+- Validate references at creation, transfer and load. Missing definition or invalid parent is a diagnosable data error, not permission to silently delete the item.
+- Acceptance: duplicate display names remain distinct; bundle hierarchy resolves correctly; attempted containment cycle is rejected; pickup/drop preserves condition; retired entities cannot be acquired again; definition updates preserve existing instances.
+
+### Authoritative actions and transaction boundaries
+- Separate an actor's intent from the result of an action. A request to pick up, place, transfer, assemble or use an object is not proof that the operation succeeded.
+- Proposed action envelope includes action ID, actor ID, target IDs, intended operation, expected state version and simulation timestamp. Result includes committed changes or a specific failure reason.
+- Validate actor existence, target availability, physical reach where relevant, possession, compatibility and current operation state before mutation. Recheck conditions at commit if the action takes time.
+- A single committed action changes all related authoritative records consistently. For example, pickup changes the item's location, hand/storage occupancy and physical-body state together. Rendering and sound respond after commit.
+- Failed operations must not consume resources, create duplicate items, advance unrelated tasks or emit success notifications. If a partially completed operation legitimately changes material state, record those changes explicitly.
+- Use reservations for contested resources and ongoing crafting operations. A reservation is not ownership or completed consumption. Define expiration, cancellation and release semantics.
+- Handle two NPCs attempting the same resource through authoritative ordering. One may succeed; the other observes failure and replans. Do not clone the resource to satisfy both.
+- Proposed action states: requested, validated, in progress, committed, canceled and failed. Each action has a defined transition table. Repeated completion notifications cannot commit twice.
+- Separate simulation events from user-interface messages. A success sound cannot create an item; a map refresh cannot mutate construction.
+- Acceptance: competing pickups yield one owner of the physical instance; interrupted action has documented outcome; repeated commit is idempotent; rejected placement preserves inventory; save during a pending action resumes or resolves according to documented policy.
+
+### Player embodiment and object interaction
+- The player is an embodied person in the same world as NPCs. Camera position, body position, reach and held-object transform are related but not interchangeable.
+- Proposed interaction pipeline: camera aim query, candidate selection, capability lookup, action request, authoritative validation, visual feedback. A highlighted target must refer to an actual entity or terrain location.
+- Distinguish inspect, acquire, hold, place, release and remove as separate action intents. Existing left-click place and right-click progressive removal remain approved defaults; exact additional bindings remain open.
+- Placement preview may show intended orientation and contact without creating a physical object. Preview geometry must not block movement, qualify as shelter or appear as a completed structure on the minimap.
+- Held objects use an explicit attachment transform and collision policy. Prevent a held object from simultaneously acting as an independent loose body. Exact obstruction behavior and hand animation are prototype decisions.
+- Releasing an object transfers it to world physics with an appropriate initial state. The virtual object may settle, connect or fall according to actual contact. No guaranteed successful construction merely because the player intended it.
+- Selecting a constituent of a connected assembly must resolve to that constituent rather than indiscriminately selecting the entire assembly. A separate assembly-level inspection may expose aggregate properties.
+- Proposed feedback distinguishes invalid reach, unavailable hand, incompatible storage, obstructed placement and unsupported contact. Avoid generic failure messages when a specific reason is available.
+- Character movement, interaction reach and carrying constraints must remain internally consistent across camera modes and interface transitions. Do not permit map or inventory interfaces to bypass world interaction validation.
+- Acceptance: preview never becomes an authoritative object; held item appears once; releasing transfers to physics; constituent selection is accurate; opening a GUI cannot accidentally place or remove an object.
+
+### Inventory topology and capacity accounting
+- Model hands and storage as explicit locations with compatibility and capacity. The hybrid inventory is not a limitless abstract bag. Total carried mass includes nested containers, bundles and held objects.
+- Proposed capacity dimensions: total carried mass, location-specific volume or dimensions, occupied slots and hand availability. Exact numerical limits and the amount of inherent storage remain undecided.
+- A container contributes its own mass plus contents. A bundle contributes constituent mass plus binding material if represented. Consolidation may improve handling but cannot reduce actual mass without a recorded transformation.
+- Do not double-count a nested item's mass in both its container and the person's aggregate. Use a consistent recursive accounting method with cycle validation.
+- Stack representation is a UI convenience for compatible items, not permission to erase meaningful individual state. Objects with differing condition, provenance or composition may need separate instances or distinguishable stack entries.
+- Moving an item between storage locations requires compatibility at the destination. A full or incompatible destination leaves the original item where it was.
+- Proposed accessible inventory query distinguishes carried accessible storage, closed/inaccessible storage and remote storage. Exact map eligibility for nested closed containers remains open.
+- If capacity changes because a container is removed or damaged, resolve its contents explicitly. Do not silently discard excess items or allow permanently invalid inventory.
+- Inventory views should show aggregate mass, storage occupancy and held objects in a consistent manner. Exact layout, hotbar and equipment slots require user design discussion.
+- Acceptance: nested mass is correct; full storage does not delete pickups; incompatible large branch cannot enter small storage; bundle count remains accurate; removing storage preserves contents through documented behavior.
+
+### Physics contact and connection lifecycle
+- Preserve ordinary physics for loose materials. Contextual snapping is a limited correction for plausible contact and stable resting behavior, not an unrestricted attraction system.
+- Proposed contact candidate record includes participating entities, contact region, relative orientation, relative motion, support context and material compatibility. Exact thresholds must be established experimentally in the chosen engine.
+- A contact candidate is not yet a persistent connection. Evaluate stability and compatibility before committing. Rejected candidates remain governed by ordinary physics.
+- Connection records retain endpoint IDs, local transforms, connection type, condition and relevant support metadata. Store the actual committed relationship rather than trying to reconstruct every connection from approximate positions on load.
+- Different connection mechanisms may eventually coexist, including ordinary settled contact, deliberate attachment and composite containment. Their strength and removal behavior need not be identical.
+- Stabilization must not produce large positional corrections, create unsupported geometry or erase the consequences of a missed placement. Preserve the player's actual placement history.
+- Connected assemblies may be represented by compound collision or constraints. The engine representation is a derived optimization; authoritative constituent and connection records remain intact.
+- When a connection is removed, recompute affected connected components. Preserve transforms and identity. Components that lose support may resume ordinary physics; stable components need not wake unnecessarily.
+- Avoid rebuilding an entire settlement's physics representation after every local edit. Track affected assembly regions and defer expensive derived updates only when doing so cannot expose contradictory gameplay state.
+- Proposed diagnostics include candidate rejection reasons, connection graph size, active body count, sleeping body count and rebuild duration. These support debugging without changing gameplay outcomes.
+- Acceptance: loose material falls when unsupported; valid contact can stabilize; incompatible contact does not connect; connected assembly remains stable; removing one constituent does not remove unrelated material; save/reload restores graph and collision.
+
+### Derived geometry, coverage and environmental state
+- Distinguish visible mesh, collision representation, navigation representation, environmental coverage and minimap rendering. All derive from the same authoritative terrain and object transforms, but may use different approximations.
+- A geometry edit publishes affected bounds and entity IDs. Consumers update relevant regions rather than independently inventing world state.
+- Housing recognition evaluates potential direct rainfall interception over usable floor regions. Indirect redistributed moisture is a separate quality measure, not an automatic failure.
+- Proposed environmental sample fields include direct exposure, intercepted precipitation, indirect leakage, surface wetness and local temperature. Exact units, thresholds and update rates remain open.
+- Layered materials retain their identities and order. A leaf covering can alter simulated permeability without replacing the branch assembly underneath.
+- Distinguish coverage from collision: a thin visual covering may intercept some rain without becoming a rigid walkable floor. Conversely, a solid collision proxy does not prove complete weather protection.
+- Water interaction uses bounded gameplay abstractions. Track relevant local water state and obstruction effects without requiring full computational fluid dynamics in the first build. Avoid real-world engineering claims.
+- Material degradation may change environmental properties over time. First-build depth is limited; future decay, maintenance and climate interactions must use the same object identity model.
+- Proposed derived-state versioning allows consumers to detect stale results. If a roof is removed, housing and navigation queries must not indefinitely report the old geometry.
+- Acceptance: covering improves modeled protection; removal restores prior exposure; direct-rain qualification is independent of indirect drips; collision and minimap agree with actual placed geometry; unrelated regions are unaffected.
+
+### Housing identity and occupancy records
+- Separate a recognized shelter region, house classification, personal home association, ownership and household membership. These are related but not equivalent.
+- Proposed shelter record references a usable floor region, supporting geometry, coverage evaluation and classification version. It is a derived recognition record, not a prefab building entity.
+- A house requires a qualifying shelter and a functional door associated with its entrance. Nearby unrelated doors must not satisfy the predicate.
+- Personal home association requires a qualifying shelter or house and an actual sleep event in a bed within it. Store person ID, bed ID, location and simulation time for that event.
+- Multiple people may establish home associations in the same structure. This does not automatically transfer property or create a family relationship.
+- When coverage changes, recompute qualification. Historical sleep events remain valid historical facts even if current home status changes. Automatic restoration after repair remains an open policy.
+- A bed moved to another structure does not carry the original location's home qualification with it. Exact reassociation rules require discussion.
+- Comfort and quality are independent of classification. Primitive porous roofs can qualify; later improvements affect environmental quality and preferences.
+- Proposed recognition diagnostics identify failed criteria, such as uncovered usable area or missing associated door, without requiring players to label buildings manually.
+- Acceptance: uncovered bed fails; covered branch shelter qualifies; door upgrades classification; actual sleep establishes home; indirect leakage does not disqualify; removal of sufficient coverage invalidates current classification.
+
+### NPC activity execution and personal knowledge
+- Preserve the shared NPC core and distinct individual behavior modules. The core provides perception, action execution, memory access and scheduling; individual policy selects goals and priorities.
+- A proposed activity record contains actor ID, goal, current step, relevant known targets, prerequisites, reserved resources, progress and outcome. Persist meaningful unfinished activity rather than restarting every task after load.
+- NPCs act on their own observations and remembered information, not the complete authoritative world database. The action executor may validate actual state, but failure does not automatically reveal every hidden cause.
+- Separate knowing that an object exists from knowing its current location, ownership or condition. Memories can become stale. Reobservation or communication can update them.
+- Shared capability updates do not grant every individual the same recipes, habits or intentions. Knowledge acquisition remains personal and can spread through observation, teaching or experience.
+- Proposed planning cycle: perceive relevant environment, retrieve personal context, evaluate needs and goals, choose feasible activity, request actions, observe results, update memory. Exact inference frequency and planner design remain open.
+- Use structured action requests from offline AI rather than allowing generated dialogue or reasoning to directly mutate authoritative state. Validate requests through the same services used by the player.
+- If inference is slow or unavailable, preserve the person's current state and use documented scheduling behavior. Do not fabricate completed actions or replace individual memories with generic personality text.
+- Distant activity may use summarized execution, but must preserve prerequisites, resource accounting and meaningful consequences. It cannot manufacture a finished building without corresponding material changes.
+- Acceptance: distinct individuals choose different activities; stale knowledge can cause a failed attempt; observation updates memory; competing resource requests resolve consistently; reload resumes meaningful activity; new shared capability does not erase individual policy.
+
+### Simulation time, scheduling and region transitions
+- Use one authoritative simulation clock for age, weather, needs, activities, manufacturing and historical records. Rendering frame rate and real-world wall time are not interchangeable with simulation time.
+- Proposed scheduling separates physics steps, gameplay updates, environmental updates and NPC decision intervals. Each subsystem receives explicit elapsed simulation time.
+- Define pause semantics for menus, inventory, crafting and full-screen map before implementation. Do not assume all interfaces pause or all continue; user decision remains open.
+- A region can transition between active detailed simulation and distant summarized simulation without losing authoritative entities or activity progress.
+- Before unloading, commit relevant physical transforms, assembly changes and pending activity state. On reload, restore them and reconcile elapsed simulation according to documented rules.
+- Avoid advancing a person's needs twice because both a distant scheduler and active scheduler process the same interval. Maintain explicit ownership of simulation intervals.
+- Random outcomes that affect persistent state require reproducible or recorded results. Save enough state to avoid rerolling committed events on load.
+- Proposed diagnostics track simulation lag, pending work, active region count and scheduler ownership. Performance degradation must not silently accelerate or duplicate time.
+- Acceptance: age and needs advance consistently; pause follows selected policy; region transitions do not duplicate time; committed random outcomes persist; active and distant scheduling conserve resources.
+
+### Save format, recovery and compatibility
+- Preserve the original project's useful JSON persistence concept while designing a versioned world-level format. Exact storage engine and file layout remain open; large-world scaling may require additional formats.
+- Proposed save manifest includes world ID, schema version, generator version, simulation timestamp, content dependencies and references to authoritative state sections.
+- Persist entities, containment, assemblies, terrain edits, people, personal knowledge, memories, activities, group memberships, environmental state and map information. User-interface preferences are distinct from physical world objects.
+- Save at a consistent simulation boundary or use an equivalent transactional snapshot mechanism. Do not capture an item in both its pre-transfer and post-transfer locations.
+- Proposed atomic save workflow writes a new complete snapshot, validates required sections and then promotes it to the active save. Preserve a recoverable previous snapshot where practical.
+- On load, validate unique IDs, reference integrity, containment acyclicity, assembly endpoints and required definitions. Report failures clearly rather than silently deleting unknown content.
+- Rebuild derived collision, navigation, coverage and map caches from authoritative state. Do not treat a stale cached image as proof that a structure still exists.
+- Migrations must be explicit, versioned and testable. Preserve original legacy saves; do not silently reinterpret a text-era character as a fully initialized 3D world.
+- Missing optional content should have a documented compatibility policy. Missing essential definitions may require refusing load with a clear explanation rather than inventing substitute objects.
+- Acceptance: interrupted save leaves recoverable state; duplicate IDs are detected; save/load preserves exact material composition; migration preserves identities; legacy save remains untouched; derived caches rebuild correctly.
+
+### Test design and observable completion
+- Establish unit tests for entity transitions, mass accounting, connection graphs, housing predicates and knowledge prerequisites. Establish integration tests for actual engine physics, GUI input and rendering.
+- Use deterministic fixtures for simulation logic and controlled engine scenes for physical behavior. Do not claim actual physics correctness from mocked contact events alone.
+- Each test records initial state, action, expected authoritative changes, expected derived changes and persistence outcome. Include negative cases and interruption cases.
+- First-build regression suite must include the approved nine-person seed without modifying any population plan. Later stress tests may use the separately documented expansion targets.
+- Proposed end-to-end fixture: enter world, acquire materials, use inventory and crafting interfaces, construct connected shelter, establish house/home qualification, observe map update, save, reload and continue interaction.
+- Test failures should identify the owning subsystem and actual observed state. A successful compilation, screenshot or UI label is insufficient evidence of end-to-end correctness.
+- Maintain a traceability register connecting confirmed requirements to implementation files and executable tests once development begins. Record proposed features separately from approved requirements.
+- Final release gates require actual execution evidence. This specification pass adds no gameplay code and does not claim any test has run.
