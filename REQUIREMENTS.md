@@ -1108,3 +1108,176 @@ This pass expands approved emergent-culture and individual-NPC principles into p
 - Open decisions: depth of linguistic simulation, first-build dialogue interface, language seed conventions, comprehension representation, writing milestones, tradition recognition criteria, collective decision rules, archive retention, inference scheduling and UI presentation of uncertain knowledge.
 - This additive pass changes documentation only. No gameplay code, R2 implementation, runtime test or external historical verification is claimed.
 
+## Eighth technical specification pass — material economy, property and institutional evolution
+
+This additive pass elaborates the previously documented economy, ownership and exchange requirements. All new numerical models, transaction schemas, institutional forms and milestone allocations are proposals unless already approved elsewhere. The nine-person first build and separate 54-person expansion proposal are unchanged. The economy must serve the persistent world simulation rather than replace it with abstract money generation.
+
+### Economic foundations and material conservation
+
+- The earliest economy is the interaction of embodied people with finite resources, time, skills, needs, relationships and physical objects. Currency, shops, wages, formal property law and banks are not prerequisites for economic activity.
+- A person may gather food for personal use, manufacture a container, share resources with a household, exchange surplus with a neighbor or teach a technique without any monetary transaction. Each action has physical and social consequences.
+- Production must reference actual inputs, work, available capability and environmental conditions. Outputs enter the world as identifiable instances or accounted quantities. Do not create goods merely because an NPC is labeled a farmer, merchant or builder.
+- Separate renewable resource growth from extraction, manufacture, consumption, decay and destruction. Resource replenishment belongs to ecological or production processes, not arbitrary shop restocking.
+- Preserve quantity and mass across ordinary transfers and transformations according to material-specific rules. Account for waste, evaporation, spoilage and other legitimate changes rather than treating conservation as exact mass equality for every process.
+- Proposed resource flow records identify source, destination, quantity, unit, material definition, relevant instance IDs, transformation or transfer reason and timestamp. These records support diagnostics and historical reconstruction without requiring every routine movement to become a public historical event.
+- Time and effort are real constraints. A person engaged in one activity cannot simultaneously perform incompatible work elsewhere. Distant simulation must account for the same finite labor and resources as active-region simulation.
+- Acceptance: an NPC cannot sell an unproduced object; gathering depletes the relevant source; legitimate regrowth restores resources through ecology; manufacture consumes actual inputs; active and distant production satisfy the same conservation rules.
+
+### Property, possession, access and cultural conventions
+
+- Preserve the existing distinction between physical location, possession, ownership claim and permission. An object can belong to one person, be held by another and be stored in a third person's building.
+- Ownership is a social and historical relationship, not an immutable physical attribute. Communities may recognize individual, household, communal or institutional claims. Exact rules may differ by culture and evolve over time.
+- Proposed property record references asset or defined resource area, claimant, claim basis, recognized scope, applicable convention, creation time and competing claims. A claim is not automatically valid in every society.
+- Physical possession alone does not prove recognized ownership. Conversely, an owner does not gain remote physical access to every object they own. Permission to use an object does not necessarily authorize sale or destruction.
+- A person may lend a basket, permit someone to use a shelter, share a storage area or transfer an object permanently. These are different relationships with different expected outcomes.
+- Communal resources need not be ownerless. A shared food store may have access conventions, designated caretakers and expectations about contributions. The first build may implement simpler explicit sharing while preserving extensibility.
+- Land claims are distinct from terrain geometry. A person marking an area does not create an invisible indestructible barrier or automatically gain universal recognition. Boundaries, access paths and competing conventions require separate records.
+- Housing qualification remains based on physical shelter, door and sleep rules. A home association is not automatically a legal title, and a title does not guarantee a structure remains habitable.
+- Disputes arise when claims or expectations conflict. NPCs may discuss, negotiate or seek recognized community assistance. Do not resolve every dispute by granting the player ownership or by deleting the disputed object.
+- Acceptance: a borrowed item retains its owner and current holder; a gift changes ownership only after a valid transfer; communal access follows the applicable convention; a disputed claim does not duplicate land or objects; housing and ownership remain independent.
+
+### Barter, gifts and exchange transactions
+
+- Direct exchange is one possible early economic practice, not a claim that every historical society passed through a universal barter stage. Gifts, reciprocal assistance, household sharing and communal distribution may coexist.
+- A barter proposal identifies actual participants, offered goods or services, requested consideration, quantities, conditions and current status. An offer is not a completed transaction.
+- Proposed lifecycle: draft, communicate, counteroffer, accept, reserve where necessary, validate, commit or cancel. Participants can withdraw before commitment according to applicable conventions.
+- Validate current availability, authority to transfer, participant consent, item condition, recipient carrying capacity and any required delivery location. A previously available object may have been consumed or moved before completion.
+- Atomic exchanges commit all immediate transfers together or none. Deferred delivery and service agreements require explicit obligations rather than pretending both sides have already been fulfilled.
+- Gifts require a transfer event even when no return is expected. A recipient may decline. Social expectations of reciprocity are separate from enforceable obligations.
+- Negotiation may use ordinary dialogue. The NPC model can propose an exchange or explain a refusal, but the authoritative transaction service resolves actual quantities and ownership.
+- A proposed exchange GUI may display offered and requested objects, condition, weight and acceptance state. It must reference real inventory, not create a separate merchant inventory that duplicates physical stock.
+- Acceptance: rejected offers leave goods unchanged; simultaneous offers cannot transfer the same item twice; interrupted transactions preserve ownership; accepted barter conserves goods; a gift does not silently create a debt.
+
+### Individual valuation and local scarcity
+
+- Value should emerge from utility, need, availability, effort, condition, knowledge, alternatives and social context. No universal prehistoric price table is required.
+- A hungry character may value food differently from someone with ample stored supplies. A skilled craftsperson may value raw material differently from someone unable to process it. These differences are individual and situational, not fixed cultural stereotypes.
+- Local scarcity must derive from actual accessible resources and credible information. A character does not automatically know the inventory of a distant settlement or every market offer.
+- Proposed valuation inputs include expected usefulness, replacement effort, current surplus, perishability, transport burden, personal preference, known alternatives and relationship context. Exact functions and weights remain open.
+- Distinguish willingness to exchange from objective material properties. Two people can disagree on value without either violating the physical simulation.
+- Price expectations may be learned from previous exchanges, testimony and observed market activity. Rumors can be inaccurate or stale. Preserve source and recency when relevant.
+- Once currency exists, quoted prices and completed transaction prices remain distinct. A seller can ask an amount that no buyer accepts. Do not treat every listing as a completed sale.
+- Acceptance: two settlements can value the same good differently; changing local supply can alter willingness to trade; stale information can lead to an unsuccessful journey; a refused price does not generate revenue.
+
+### Occupations, specialization and work identity
+
+- Occupations emerge from actual recurring activities, learned skills, social recognition and available opportunities. They are not mandatory exclusive classes that determine what actions a person may attempt.
+- A character may gather food, build shelter and manufacture tools during the same period of life. Later specialization can arise when others provide resources in exchange for their work or when a household divides responsibilities.
+- Distinguish skill, occupation, social role, current activity and employment relationship. A farmer may be an experienced builder, a respected elder and temporarily occupied with repairing a roof.
+- Proposed occupation history records recurring work, relevant proficiency, recognition by others and changes over time. Exact classification thresholds remain open. Self-description may differ from community perception.
+- Work requires actual time, materials, tools, access and physical capability. A job label cannot bypass crafting prerequisites or automatically produce a daily quota.
+- Apprenticeship and teaching use existing knowledge-transfer mechanics. A learner may assist with suitable tasks before becoming proficient. A successor does not automatically inherit a parent's occupation or expertise.
+- Seasonal work patterns may emerge from agriculture, weather and available resources. A person can change occupation without losing all previously learned skills.
+- Acceptance: repeated work can establish a recognized occupation; a character can hold multiple roles; changing occupation does not erase skills; a child develops an independent work history; an NPC cannot complete incompatible tasks simultaneously.
+
+### Household economy, sharing and storage
+
+- Households are social and economic relationships distinct from buildings, families and cultures. People may share resources or responsibilities without identical ownership claims or beliefs.
+- A household may maintain shared storage, distribute food, coordinate work and care for dependents. The actual resources remain in physical containers or accounted storage locations.
+- Proposed household resource planning considers known supplies, expected needs, spoilage, seasonal availability, individual capabilities and commitments. Avoid granting omniscient knowledge of inaccessible containers.
+- Contributions and withdrawals are actual transfers or consumption events. Shared ownership does not duplicate an item into every member's inventory.
+- Storage capacity, weather exposure, material properties and food condition remain governed by existing physical systems. A household label does not make a cellar refrigerated or food indefinitely preserved.
+- Household members may disagree about allocation, contribute unequally, leave or form new households. Such changes may influence relationships and future decisions without automatically destroying the shared home.
+- Children and other dependents have needs and relationships appropriate to their simulated circumstances. Exact household care and age-dependent responsibility mechanics remain open.
+- Acceptance: shared food is consumed only once; a household can experience shortages; moving out preserves legitimate personal possessions; shared storage survives succession; household membership does not automatically transfer every asset.
+
+### Resource distribution, transport and trade routes
+
+- Trade requires goods to reach recipients. A distant exchange cannot be fulfilled solely by updating two inventories unless an appropriate later delivery mechanism actually accounts for transport.
+- Transport depends on carrying capability, containers, terrain, route knowledge, time and available transport technology. Preserve the approved physical inventory constraints.
+- Proposed delivery record includes cargo, responsible carrier, origin, destination, route or destination knowledge, current location, status and associated obligation. Goods remain accounted for while in transit.
+- Routes can emerge through repeated travel between communities. Physical paths and later roads should reflect actual world changes, not appear merely because a trade relationship exists.
+- A traveler may discover new exchange opportunities, communicate them to others or return with outdated information. Trade relationships develop through actual contact and trust.
+- Transport costs may influence local value through effort, time, spoilage and scarcity. Exact economic calculations are proposed, not approved numerical rules.
+- Distant simulation may abstract route traversal but must respect plausible duration, resource consumption and actual arrival. Interrupted journeys preserve cargo and current location.
+- Acceptance: cargo cannot be sold at origin and destination simultaneously; a failed delivery remains unresolved; perishable goods can deteriorate in transit; a trade route can emerge without player involvement.
+
+### Markets, shops and commercial spaces
+
+- A market can emerge when people repeatedly gather to exchange goods. A shop can emerge when a person or organization maintains stock and offers goods at a recognized location. Neither requires a predetermined vendor NPC.
+- Market participation may be temporary, periodic or permanent. Scheduling can follow local cultural calendars, seasons or practical arrangements. Attendance depends on actual travel and availability.
+- Shop inventory is real stock located in containers, displays or associated storage. A seller cannot offer unlimited goods without a documented supply mechanism.
+- Proposed listing records identify seller, goods, quantity, requested consideration, availability, location and validity period. A listing is not ownership transfer.
+- A seller may produce goods, acquire them from others or sell existing possessions. Restocking requires production, delivery or transfer; it must not silently generate resources.
+- Commercial space remains physical. A market stall, shop or warehouse can be built from ordinary materials and later repurposed. Recognition as a commercial location does not change structural rules.
+- Customers may compare known offers, negotiate, decline or return later. NPCs can shop and trade with each other using the same transaction system as the player.
+- Acceptance: a shop runs out of stock; another NPC can purchase an item before the player arrives; a market can emerge from repeated gatherings; a destroyed storage area affects actual stock; sale records match physical transfers.
+
+### Measurement, accounting and emergence of currency
+
+- Standardized units and counting conventions may develop through repeated exchange, communication and institutional recognition. The engine may use canonical internal units while characters learn local measurement systems.
+- A unit of account, medium of exchange and store of value are distinct functions. A community may use one convention for valuation without universally accepting a physical currency.
+- Currency is a later possibility, not a mandatory replacement for gifts or barter. Different societies may adopt different media, accounting conventions or no currency at all.
+- Proposed CurrencyDefinition identifies issuer or recognized convention, denominations, unit, acceptance scope, physical or ledger representation and historical validity. Exact initial currencies and introduction conditions remain open.
+- Physical currency instances must have actual location and ownership. Ledger balances, where later supported, are separate from cash. A wallet balance cannot be counted again as physical coins.
+- Issuance, transfer, withdrawal and retirement require explicit accounting events. Do not create purchasing power through an ordinary inventory display or dialogue statement.
+- Exchange rates may emerge from actual accepted conversions and local recognition. Avoid assuming every currency has a globally available fixed rate. A community may refuse unfamiliar currency.
+- Currency names, symbols and denominations can develop culturally. Historical records preserve the convention used at the time rather than retroactively converting all transactions.
+- Acceptance: currency transfer conserves accounted balances; physical cash and ledger claims remain distinct; unsupported currency may be refused; older barter records remain valid after currency appears.
+
+### Deferred exchange, obligations and employment
+
+- A promise to deliver goods or perform work later is an obligation, not a completed transfer. Preserve the distinction between intention, agreement, performance and settlement.
+- Proposed obligation record includes parties, promised consideration, conditions, due time or triggering event, status, evidence and applicable social convention. Informal expectations and formal contracts should remain distinguishable.
+- Work agreements may specify a task, time period, compensation or reciprocal assistance. Actual completion must be evaluated against world activity and agreed conditions.
+- A worker does not receive skill mastery merely by accepting employment. A construction agreement does not create a finished building until materials and work produce it.
+- Compensation can be goods, shared access, services or later currency. Payment is a separate validated transfer.
+- Parties may renegotiate, cancel or fail to fulfill an agreement. Consequences may include changed trust, further negotiation or culturally recognized dispute resolution. Exact legal systems remain future design work.
+- Debt records must not create physical resources. A claim to future payment differs from money currently possessed. Avoid presenting financial obligations as automatically fulfilled.
+- Acceptance: a promise survives save/load; partial work remains partial; compensation cannot be paid twice; a failed obligation changes relevant records without fabricating delivery; an NPC can refuse a proposed agreement.
+
+### Inheritance, succession and continuity of assets
+
+- Player succession into an existing child transfers control only. Property inheritance is a separate economic and cultural process.
+- A deceased person's possessions remain actual world objects or recorded claims. They do not disappear, duplicate or automatically enter the successor's inventory.
+- Proposed inheritance process identifies assets, existing ownership, outstanding obligations, household relationships, applicable customs and recognized beneficiaries. Exact inheritance rules and handling of contested claims remain open.
+- A child may already own possessions and have a separate household. Preserve that state when the player assumes control.
+- Shared assets, borrowed objects and communal property must not be treated as exclusively owned by the deceased. Determine the relevant claims before any transfer.
+- Cultural conventions may differ regarding inheritance, stewardship and succession to social roles. A recognized role does not automatically transfer with physical property.
+- Historical buildings and artifacts may outlive many owners. Preserve provenance and prior ownership where records exist; later characters may not know the complete history.
+- Acceptance: succession does not duplicate possessions; borrowed property remains distinct; a new character without children enters the same persistent economy; inherited objects retain condition and identity; historical assets survive their creators.
+
+### Later institutions, banking and financial expansion
+
+- Future banking, accounting, taxation, businesses and stock markets are extensibility targets, not prehistoric first-build requirements. Shared NPC capabilities should be extended centrally while individual occupations, knowledge and behavior remain distinct.
+- Institutions are persistent social organizations with recognized participants, procedures, assets, obligations and history. Their existence must not depend on a single NPC remaining alive.
+- Proposed financial architecture distinguishes physical cash, ledger balances, claims, liabilities, ownership interests and actual productive assets. Each has separate identity and transaction semantics.
+- A bank deposit is not additional money in the depositor's physical inventory. A loan creates an obligation and corresponding accounting records under the selected monetary model. Exact issuance and balance-sheet rules require separate design.
+- A business can own stock, employ people and incur obligations. Its output must still derive from actual production or acquisition. Financial valuation does not replace the physical economy.
+- Future ownership interests may represent claims on organizations rather than individual physical items. Market quotations, completed transactions and underlying assets remain distinct.
+- Preserve historical compatibility: adding a bank or stock-market update to the shared NPC core must not grant every character financial knowledge, access or a bank account. Individuals learn and participate according to their circumstances.
+- Acceptance for future milestones: ledger transfers reconcile; cash deposits are not double counted; institutional records survive leadership changes; a business cannot sell nonexistent physical inventory; older societies can continue using nonmonetary exchange.
+
+### Economic information, culture and independent NPC decisions
+
+- Economic decisions use personal knowledge, needs, beliefs, preferences, relationships, obligations and available opportunities. The reward system may influence preferred work or consumption without overriding every other motivation.
+- A person may share goods for cultural reasons, refuse a profitable exchange because of trust concerns or choose work they find meaningful. Do not reduce every NPC to maximizing a universal monetary score.
+- Cultural practices can influence ownership, gift exchange, market schedules, work recognition and inheritance. These conventions arise through the previously documented transmission and adoption systems.
+- Economic changes can influence culture in return: a new trade relationship introduces vocabulary, techniques and customs; a shortage changes routines; migration alters available resources and occupations.
+- Keep objective transactions separate from personal interpretations. One person may remember a gift as generosity while another regards it as an obligation. Both interpretations can affect future relationships without changing the actual transfer.
+- NPCs may learn about opportunities through referrals, observation and conversation. An unknown market cannot automatically enter every character's planning context.
+- The player participates through the same ownership, exchange, work and social systems. No exclusive ability to generate money, control prices or assign occupations merely because they are the player.
+- Acceptance: cultural differences affect exchange without ancestry-based ability assumptions; NPCs can form trade relationships independently; conflicting interpretations persist; player and NPC transactions satisfy identical conservation rules.
+
+### Economic scheduling, persistence and proposed regression register
+
+- Proposed authoritative services: ResourceAccounting, OwnershipClaims, ExchangeTransactions, ProductionActivities, HouseholdStorage, DeliveryTracking, Obligations and later CurrencyLedger. Names and module boundaries are suggestions, not finalized code.
+- Persist committed transaction IDs, quantities, participants, relevant instances, ownership changes, obligations and timestamps. Rebuild derived stock totals and price summaries from authoritative state where practical.
+- Use idempotent transaction completion and explicit reservations where necessary. A retry after interruption must not duplicate payment or goods. Release abandoned reservations according to documented rules.
+- Distant economic simulation may aggregate routine activity over bounded intervals, but must preserve actual inputs, outputs, elapsed work, storage limits and committed obligations. Do not process the same interval twice when a region becomes active.
+- ECO-01: gather finite resources, manufacture an object and transfer it; reconcile material inputs, output and ownership.
+- ECO-02: two people propose exchanges involving the same object; only one valid committed transfer succeeds.
+- ECO-03: a household shares a food store; consumption and spoilage reduce the actual stock exactly once.
+- ECO-04: two communities have different accessible supplies; their exchange preferences differ without a global fixed price.
+- ECO-05: an NPC develops a recurring occupation through actual work and later changes activity without losing learned skills.
+- ECO-06: a trader transports cargo between settlements; an interrupted journey preserves location and goods.
+- ECO-07: NPCs establish a recurring market; actual sales reduce stock and new deliveries replenish it.
+- ECO-08: a deferred work agreement survives reload; partial completion and compensation remain separately accounted.
+- ECO-09: player succession preserves the child's existing property while the deceased person's assets follow separate inheritance rules.
+- ECO-10: future currency introduction preserves earlier barter records and does not duplicate cash or ledger balances.
+- ECO-11: active and distant execution of a controlled production/exchange scenario satisfy equivalent conservation and timing invariants.
+- ECO-12: a cultural gift convention changes through migration and conversation; actual transfers remain distinguishable from perceived obligations.
+- These are proposed test identifiers, not executed tests. First-build priority is finite resources, physical possession, simple sharing/exchange and ordinary NPC work; formal markets, currency and institutions require later milestone approval.
+- Open decisions include land claim conventions, barter interface, valuation model, household allocation, occupation recognition, transport abstraction, measurement standards, currency emergence, inheritance conventions and institutional accounting.
+- This pass is documentation only. No gameplay code, runtime verification or historical source research is claimed.
+
