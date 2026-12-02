@@ -391,3 +391,112 @@ H. Era extension: a later capability is installed into the shared core. Existing
 - Preserve circular and rounded 3:2 HUD shapes and their established visual direction. Treat map coverage/zoom as distinct from HUD pixel dimensions; independent HUD resizing remains an open option. Use consistent world-space projection scale semantics across views rather than copying raw pixel dimensions.
 - Proposed persistence: retain separate preferred circular and crafted-map scales, full-screen scale and checkbox preference; restore the relevant mode when map possession changes. Provide reset to approved defaults. Exact zoom bounds, increments, direction and persistence scope remain tunable.
 - Acceptance: keyboard adjusts map coverage without opening the full-screen view; slider changes full-screen coverage; unchecked checkbox leaves minimap unchanged; checked checkbox synchronizes scale; closing full-screen preserves synchronized scale; reset restores 46/57-foot reference views; all eight compass directions remain readable and actual world geometry remains authoritative at every scale.
+
+
+## Third technical specification pass — player experience and subsystem integration
+All newly proposed defaults below are subject to review. Confirmed design decisions in earlier sections take precedence; this pass elaborates them rather than selecting an engine or implementing gameplay.
+
+### Character creation and world entry
+- Separate creating a world, creating a person in that world, and resuming an existing person. World identity must not depend on the character's display name. Two characters with the same name must remain distinct.
+- Preserve the original menu/world separation as an architectural concept. Proposed entry flow: main menu, new or existing world selection, character creation if needed, world initialization, first-person spawn. Do not restore the original fixed historical storyline.
+- Character creation should support name, appearance and relevant identity attributes; exact selectable age, ancestry, starting knowledge, biological trait controls and randomization options remain open. Do not assume the player must be Homo sapiens or that every lineage is selectable until discussed.
+- A new character's knowledge and possessions must be explicit initialization data. Do not give the player every recipe or all NPC knowledge by default. Starting equipment, clothing and initial needs remain decisions.
+- Distinguish a new world from a new person entering an existing world. Creating another person must not regenerate settlements, reset weather or erase historical events.
+- Spawn in an independently inhabited wilderness, with the earthen-house settlement at a meaningful distance. No mandatory quest marker, scripted tutorial or forced membership. Validate that the spawn is traversable and not inside solid geometry.
+- Proposed save selection shows world name, character name, simulation date and last save time. Loading restores the actual saved location and activity rather than replaying initialization.
+- Tests: duplicate names remain separate; new character does not reset existing world; loading restores exact identity and location; legacy text saves are not overwritten; initial population generation runs once.
+
+### Input and interaction contexts
+- Maintain a central input mapping with separate actions for movement, camera, material placement, progressive breaking, object interaction, inventory, Recipe Book GUI, Crafting Book GUI and map controls.
+- Confirmed default: left mouse places material; right mouse breaks/removes progressively in construction context. Page Up/Page Down are proposed default map zoom bindings. Other bindings remain open.
+- Define context ownership explicitly: first-person world, inventory, assembly workspace, recipe reference, dialogue, full-screen map and pause/settings. A click on a GUI must not also place or remove a world object.
+- Proposed interaction query returns target entity, hit location, surface orientation, distance, available actions and reason for unavailable actions. Use the same world state for visual highlight and actual validation.
+- Continuous actions retain progress only according to the relevant operation's rules. Releasing input, losing reach, moving the target or opening a conflicting interface must have defined outcomes. Do not commit a completed operation twice on input release.
+- Accessibility proposals: rebindable actions, sensitivity, invert look, readable text scaling, optional hold/toggle alternatives and color-independent compass cues. Avoid requiring a mouse wheel for essential navigation.
+- Tests: remapped controls persist; opening inventory during placement does not consume a material; repeated key events cannot duplicate a committed action; map zoom does not change inventory selection.
+
+### Inventory and physical handling
+- Distinguish carried inventory, equipped/held objects, nearby world objects and containers. Each view references the same underlying entity registry. Moving an object between views changes its actual location or containment.
+- Proposed inventory interface displays recognizable asset previews, quantity where stackable, condition, material and available actions. Exact grid/list layout, carrying limits and quick-access slots require discussion.
+- Objects have dimensions and mass even when represented compactly in UI. Carrying rules must be consistent with physical world placement; exact abstraction for large logs and bulky materials is open.
+- Pickup requires accessible object, available carrying capacity under the selected rules and successful transfer. Dropping creates or restores its physical world presence at a valid location, not a duplicate instance.
+- A held object can be used, inspected, placed or returned to inventory according to its capabilities. Holding a physical map opens the agreed full-screen view; map possession alone enables the upgraded minimap.
+- Containers preserve their contents when moved, stored or transferred. Nested access rules must distinguish accessible inventory from inaccessible storage. Define whether a map inside a carried closed container qualifies before implementation.
+- Proposed inventory transactions reserve inputs during assembly, prevent simultaneous consumption by another action and release reservations on cancellation. Save/load must preserve or safely resolve pending operations without loss.
+- Tests: pickup/drop round trip preserves identity; transfer between containers conserves quantity; a carried map upgrades HUD; dropping the last qualifying map restores circular HUD; reserved crafting materials cannot be spent twice.
+
+### Material processing and object manufacture
+- Define material properties separately from finished item definitions. A branch, processed wooden component and assembled household object are different states or instances linked by transformation provenance.
+- Material processing is an actual game action with prerequisites, duration, input state and output state. Keep representations fictional and abstract where appropriate; no real-world hazardous construction tutorials.
+- The Internal Crafting Tree records discoveries and dependencies. The Recipe Book GUI communicates known layouts and requirements. The Crafting Book GUI performs interactive physical assembly. These remain three separate systems.
+- Proposed recipe definition includes stable recipe ID, version, component roles, acceptable material states, relative arrangement constraints, output definition, knowledge prerequisites and required workspace capability if any.
+- A recipe may accept alternative materials only when explicitly defined. Substitutions can change resulting condition or appearance; do not silently accept every object with a similar name.
+- The assembly workspace must distinguish selected, positioned, connected and committed components. Visual feedback reflects validation state without automatically completing the arrangement for the player.
+- A completed object has creator, creation time, material provenance, condition and actual visual/physical representation. A recipe update must not retroactively transform existing manufactured objects.
+- Repairs and disassembly are proposed related operations. They must account for actual recoverable components and changed condition; avoid infinite resource loops from repeatedly assembling and disassembling.
+- NPC manufacturing uses equivalent prerequisites and accounting, even when the interactive workspace is abstracted offscreen. NPCs cannot bypass material preparation merely because they are not visible.
+- Tests: recipe reference consumes nothing; invalid arrangement does not manufacture; valid arrangement commits once; interrupted assembly preserves inputs; alternative material follows defined rules; old crafted objects survive recipe version changes.
+
+### World generation pipeline and regional continuity
+- Proposed generation stages: world seed and bounds; terrain/elevation; climate and water; soil and vegetation; animal habitats; resource distribution; navigable regions; population and settlement placement; initial historical state; validation.
+- Generation stages should have reproducible seeds and version identifiers. Changes to a future generator must not regenerate already persisted terrain or settlements in an existing save.
+- The starting region combines grass and sand with plausible transitional habitats. The exact region, date, map size, finite/infinite boundaries and terrain scale remain open. The nine populations are an alternate-history seed, not a historical census.
+- Establish connected routes and distinguish traversable slopes, water, caves and barriers. Population placement must account for resource access and existing shelters, without forcing a single settlement pattern.
+- Proposed regional streaming loads detailed geometry near active actors while preserving authoritative state elsewhere. A region may unload visually without ceasing to exist or losing NPC activity.
+- Record terrain edits as persistent changes associated with stable world coordinates. Neighboring region boundaries must agree after edits; avoid seams, duplicated resources or mismatched collision.
+- A settlement generated at initialization consists of normal material entities and residents. It obeys the same shelter, inventory and ownership rules as later NPC/player construction.
+- Validation should reject or repair invalid initial seeds before play: inaccessible spawn, structures intersecting terrain improperly, disconnected essential routes, missing referenced entities or impossible resource placement. Record generation diagnostics.
+- Tests: same generator version and seed produce equivalent initial conditions; changed seed produces variation; unloading/reloading preserves edits; cross-region travel retains actor identity; generated buildings are editable through normal mechanics.
+
+### Navigation renderer and cartography integration
+- Confirmed default views: circular at 46 feet (14.0208 m), crafted-map rounded 3:2 at 57 feet (17.3736 m), directly overhead. Preserve all eight compass directions, intermediate ticks, red north and white player heading indicator.
+- The approved prototype is the visual target for balance of texture, muted colors and readability, not the final map imagery. Render actual game assets and terrain; no separate cartoon representation of buildings, trees or materials.
+- Define a common map projection service that converts world coordinates to map coordinates and back. Compass orientation, player marker and world geometry must use the same coordinate convention. North-up remains the established reference.
+- Distinguish camera height, orthographic world coverage and UI pixel dimensions. Orthographic height alone does not change zoom. Calibrate default coverage against the approved prototype rather than assuming altitude uniquely determines visible area.
+- Proposed rendering pipeline: render overhead scene into a map texture, cache appropriate static geometry, invalidate affected areas on world edits and update dynamic objects at measured intervals. Do not generate a second authoritative world.
+- Construction and demolition publish geometry-change notifications consumed by map rendering, collision, navigation and shelter recognition. A placed object appears at its real world position subject to occlusion and resolution. Avoid showing hidden underground interiors as if visible from above.
+- Page Up/Page Down adjust coverage during normal gameplay, with rebindable alternatives. Full-screen map has adjustable scale slider and exact label "Keep for minimap". Unchecked isolates full-screen scale; checked applies scale to active HUD mode. Preserve 46/57-foot defaults for reset.
+- Proposed UI settings store circular and rectangular zoom preferences separately. A map acquisition or loss switches mode without discarding previous preference. Exact zoom bounds and increments remain open; the 1–100-foot prototype range is not automatically a release limit.
+- Physical map item identity, ownership and recorded geographical knowledge are distinct from user interface preferences. Trading a map may transfer its recorded information, but should not overwrite the recipient's UI settings. Exact discovery, copying and map sharing mechanics require discussion.
+- Proposed map knowledge distinguishes currently observed areas, previously recorded areas and unknown areas. Decide whether overhead live rendering reveals unobserved objects within local coverage; do not silently grant NPC omniscience through player HUD.
+- Full-screen map may later support pan, markers and route display, but these are not approved requirements yet. Do not introduce automatic quest guidance or modern GPS features into the prehistoric design without discussion.
+- Tests: projection aligns player marker with geometry; heading changes correctly; map possession switches shape; slider synchronization works in both modes; unchecked slider leaves HUD unchanged; reset restores reference coverage; terrain changes appear after cache invalidation; hidden geometry follows chosen visibility policy; settings and physical maps survive reload.
+
+### Interface design and presentation
+- Keep the visual language consistent with the agreed early-2000s through 2010 textured PC RPG aesthetic. UI should complement the world rather than resemble an unrelated modern mobile game.
+- Confirmed interface components: first-person view, compass minimap, upgraded 3:2 minimap, full-screen map, Recipe Book GUI and Crafting Book GUI. Inventory, character creation, settings and conversation interfaces require layout decisions.
+- Proposed HUD principles: minimize permanent clutter; expose relevant state through readable indicators; maintain consistent placement; allow text scaling and avoid conveying important information solely by color.
+- Do not assume a particular health/hunger bar design, hotbar size, crosshair, dialogue wheel or inventory grid until discussed. These affect moment-to-moment play and should be prototyped before freezing requirements.
+- Distinguish UI reference screens from physical objects in the world. The Recipe Book GUI may be a gameplay reference without requiring literal prehistoric literacy; whether it represents personal knowledge or a physical book remains open. Physical journals and maps retain actual object identity.
+- Define pause behavior per interface. Whether single-player inventory, crafting or full-screen map pauses world time is undecided; whichever rule is chosen must apply consistently to NPCs and ongoing operations.
+- Tests: interface scaling preserves compass readability; keyboard focus does not trigger world actions; switching between recipe and assembly screens retains intended context; opening/closing full-screen map preserves settings.
+
+### Settlement development and infrastructure
+- A settlement is a spatial collection of actual structures, residents, routes and resources. A civic group is a separate persistent social identity. Neither is a replacement for individual people or physical objects.
+- Growth arises from residents choosing to build, repair, relocate, share resources and establish new activities. Do not spawn finished buildings from population thresholds alone.
+- Proposed settlement analysis derives available shelters, occupied homes, storage capacity, accessible resources and travel connections from world state. These summaries inform decisions but do not override personal goals.
+- Infrastructure such as paths, storage areas and later public buildings uses ordinary construction and resource accounting. Repeated travel may influence visible paths if a terrain-wear system is approved.
+- Abandonment leaves structures, objects and historical records behind. Reoccupation can reuse existing buildings under the same housing rules. A community can migrate while retaining its civic and cultural identity.
+- Later city growth, districts and institutions extend this model. Exact city recognition thresholds and governance mechanics remain open; avoid equating a city with a mandatory technology tier.
+- Tests: NPC-built structure changes settlement summary; demolished storage changes capacity; migration leaves old buildings intact; new residents can reuse qualifying shelters; multiple groups coexist in one settlement.
+
+### Software subsystem boundaries and contracts
+- Proposed C# architecture separates engine adapters from simulation logic. Engine selection is not finalized. Preserve reusable original menu/world concepts without retaining fixed scenario assumptions.
+- World service owns entity registry, coordinates, clock and authoritative mutation ordering. Terrain service owns generated terrain and edits. Object/inventory service owns instance identity, containment and transfers. Construction service validates placement and removal.
+- Housing service derives shelter/house/home predicates from geometry and sleep records. Knowledge service owns per-person discovery state. Crafting service validates assembly and commits transformations. Map service projects authoritative geometry and manages cartographic presentation.
+- NPC core owns shared behavior capabilities and scheduling; individual modules own distinct behavior policies; memory service stores individual records. Group/family services own memberships and relationships, not duplicate character identities.
+- Ecology and survival services own resource renewal, food state and needs progression. Persistence service serializes consistent authoritative snapshots and validates references. UI and renderer are consumers of state, not independent sources of truth.
+- Proposed cross-system event vocabulary: EntityCreated, EntityMoved, MaterialPlaced, MaterialRemoved, TerrainChanged, InventoryTransferred, AssemblyCommitted, KnowledgeLearned, SleepCompleted, HomeQualificationChanged, GroupMembershipChanged and WorldTimeAdvanced. Names are illustrative, not frozen APIs.
+- Events carry stable IDs, simulation timestamp and affected entities. Subscribers must tolerate replay or duplicate notification without duplicating authoritative mutations. Define event ordering and transaction boundaries before implementation.
+- Avoid circular dependencies: map does not mutate terrain; housing does not manufacture beds; NPC dialogue does not directly transfer inventory; rendering does not advance biological age. Requests go through owning services.
+- Proposed test harness can run simulation without rendering or local inference, using deterministic behavior fixtures. Separate integration tests exercise actual engine, GUI and inference adapters. Neither substitute for the other.
+
+### Integrated verification matrix and next design decisions
+- Navigation/terrain: place a visible material, confirm world geometry and map agree, remove it, confirm collision/navigation/map update, save and reload.
+- Navigation/inventory: acquire a map, adjust rectangular scale, open full-screen, synchronize with checkbox, drop map, adjust circular scale, reacquire map and verify mode-specific preference.
+- Crafting/inventory: inspect recipe, reserve inputs, arrange incorrectly, cancel, verify conservation, assemble correctly, verify output provenance and knowledge unlock.
+- NPC/construction/housing: NPC acquires materials, builds dry shelter, sleeps in bed, obtains home association; roof removal changes qualification and NPC can respond through observation.
+- World generation/persistence: initialize nine profiles, leave region, advance simulation, return, verify identities, actual resource changes and no duplicate generation.
+- Interface/input: open each GUI during an ongoing world action and verify documented pause/cancel behavior, no accidental placement, and correct input focus.
+- Priority discussion: moment-to-moment first-person interaction and inventory (pickup, holding, carrying, hotbar, placement freedom and interaction key), followed by character creation/start conditions, survival HUD and time/pause behavior, world scale and historical geography, then detailed crafting workspace layout.
+- Maintain a decision register distinguishing confirmed user decisions, proposed defaults, historical research questions and implementation choices. Do not mark an unresolved proposal as approved merely because it appears in this document.
