@@ -36,6 +36,17 @@ public static class FoundationSmoke
             if (loaded.WorldId != world.WorldId || loaded.Tick != 2 || loaded.Entities.Count != 1 ||
                 loaded.Entities[0] != world.Entities[0]) throw new InvalidOperationException("Round trip failed.");
             assets.Validate(loaded);
+            using var ppm = new MemoryStream(new byte[]{80,54,10,49,32,49,10,50,53,53,10,10,128,255});
+            var texture = PpmImporter.Read(ppm);
+            if (texture.Sample(new Vector2(-.5f,1.5f)) != new Vector3(10,128,255)/255f)
+                throw new InvalidOperationException("Texture import or repeat sampling failed.");
+            var provenance = new ProvenanceCatalog();
+            var entry = new AssetProvenance("test.stone","Engine test","generated","test fixture","","");
+            provenance.Register(entry);
+            using var manifest = new MemoryStream();
+            provenance.Write(manifest); manifest.Position=0;
+            if (ProvenanceCatalog.Read(manifest).Get(entry.Key)!=entry)
+                throw new InvalidOperationException("Asset manifest round trip failed.");
             var visuals = new VisualCatalog(assets);
             var vertices = new[] {
                 new MeshVertex(Vector3.Zero, Vector3.UnitZ, Vector2.Zero),
