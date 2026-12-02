@@ -73,3 +73,39 @@ These requirements preserve the original life simulation vision while supersedin
 - Legacy OMIP location overlay was part of the text-based design; its role in native first-person 3D is not confirmed.
 - Original C# source and legacy saves remain unchanged until implementation/migration is undertaken.
 - Requirements describe target behavior, not completed implementation. Historical research, asset sourcing, engine selection and runtime validation are still required.
+
+
+## Crafting architecture
+Three distinct systems cooperate:
+- Internal Crafting Tree: background dependency graph of discoveries, material states, techniques and recipe prerequisites. Experimentation and successful assembly can unlock related recipes. Knowledge is individual and transferable, not globally unlocked.
+- Recipe Book GUI: presents known recipes, illustrated game-specific component layouts, required materials and preparation states. It is a reference, not an automatic manufacturing interface.
+- Crafting Book GUI: interactive assembly workspace. Players physically position, orient and combine game objects according to valid assembly relationships. Possessing ingredients alone does not manufacture an item. Successful assembly consumes or transforms actual inputs and creates a persistent output. NPCs use equivalent simulation rules. Keep layouts and preparation mechanics at fictional gameplay abstraction level.
+- Track discovery provenance, recipe knowledge, component identity and resulting object state across saves. Exact workspace controls and layout remain open.
+
+## Overlapping social groups
+Initial group types are tribes, cultures, cities, nomads and settlers. These describe different dimensions of human organization, not mutually exclusive factions or sequential civilization levels. Individuals and groups can hold multiple memberships; a tribe may share a culture with other tribes, and a city's civic population may become nomadic while retaining its identity. Distinguish a physical settlement from its civic population.
+- Tribes: kinship and social organization; cultures: shared traditions, beliefs and knowledge; cities: civic communities associated with settlements; nomads: mobile lifestyles; settlers: permanent settlement lifestyles.
+- Give groups persistent identities, memberships, histories and relationships. Support group-to-group affiliation, migration, merging, splitting and changing lifestyles without erasing ancestry or cultural continuity.
+- Group formation and change arise from inhabitants' behavior. Later kingdoms, nations, institutions and other organizations extend the same architecture.
+
+## Initial prehistoric populations
+The following nine gameplay population profiles coexist in the proposed initial world. Counts are a provisional first-build seed, not permanent limits or mutually exclusive person classifications.
+
+| Population | Characteristics | Seed NPCs | Proposed environment |
+|---|---|---:|---|
+| Precavemen | Earlier human populations with relatively simple material technology; exact biological classification unresolved | 4 | Woodlands |
+| Neanderthals | Distinct human lineage with inherited traits and independent cultural development | 6 | Rocky hills |
+| Denisovans | Distinct archaic human lineage with inherited traits | 4 | Mountainous outskirts |
+| Cavemen | Primarily inhabit natural caves and rock shelters | 5 | Natural caves |
+| Primitive nomads | Move between temporary camps following seasonal resources | 6 | Open grasslands |
+| Tribal humans | Organized communities with shared traditions and knowledge | 8 | Woodland camp |
+| Early settlers | Permanent shelters and small settlements | 10 | Earthen-house settlement |
+| Advanced prehistoric humans | More developed construction, crafting, storage and material-processing knowledge | 5 | Riverside community |
+| Early agricultural humans | Cultivate plants and domesticate animals where those discoveries exist | 6 | Fertile plains |
+| Total | Excludes player | 54 | |
+
+- Separate biological lineage and inherited traits from technological knowledge, housing, lifestyle, culture and group affiliation. These latter classifications can overlap and change; mixed ancestry is supported. Do not impose ancestry-based intelligence or technological ceilings.
+- Seed distinct individuals, resources, knowledge, traditions and community relationships; thereafter simulate independent behavior, family continuity, migration, discovery and knowledge exchange. Agricultural knowledge is local to populations that possess it, not a universal unlock.
+- Player begins independently in the wilderness of an already inhabited world. Preserve the distant earthen-house settlement requirement.
+- Historical coexistence of Neanderthals, Denisovans and agricultural mud-brick settlements is an alternate-history premise, not a claim of documented contemporaneity. Research plausible biology, environments and material culture; exact date, geography and precaveman lineage remain open. Extinction and later survival are emergent rather than scripted.
+- Validate save/reload of overlapping memberships, individual knowledge, inherited traits and population changes. Profile offline simulation performance with the proposed 54 NPCs; adjust seed counts only as needed and document changes.
