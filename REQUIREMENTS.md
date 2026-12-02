@@ -9,7 +9,7 @@ Native first-person 3D open-world life simulation. No predetermined storyline, c
 - First-person movement, camera, collision, terrain, time and weather. No mandatory scripted introduction.
 - Default left mouse places material; right mouse breaks/removes material. Hold to break progressively. Separate interaction binding to be decided.
 - Build with individual physical logs, branches, stones, earth and other materials, not prefab walls. Terrain supports digging, caves and underground storage; smooth visible surfaces, not Minecraft cubes. Support arbitrary structures, including log houses and later monumental architecture.
-- Shelter classification: floor protected from rain. House: qualifying shelter with a door. Personal home: qualifying shelter or house containing a bed the person has slept in. Reevaluate when construction changes. Shared rules for player and NPCs.
+- Shelter classification: floor protected from direct rainfall; indirect drips do not automatically disqualify it. House: qualifying shelter with a door. Personal home: qualifying shelter or house containing a bed the person has slept in. Reevaluate when construction changes. Shared rules for player and NPCs.
 - Persistent world, terrain changes, material placement, character identity and NPC state.
 
 ## NPC architecture
@@ -89,26 +89,26 @@ Initial group types are tribes, cultures, cities, nomads and settlers. These des
 - Group formation and change arise from inhabitants' behavior. Later kingdoms, nations, institutions and other organizations extend the same architecture.
 
 ## Initial prehistoric populations
-The following nine gameplay population profiles coexist in the proposed initial world. Counts are a provisional first-build seed, not permanent limits or mutually exclusive person classifications.
+The following nine gameplay population profiles coexist in the proposed initial world. Counts are the approved first-build seed, not permanent limits or mutually exclusive person classifications.
 
 | Population | Characteristics | Seed NPCs | Proposed environment |
 |---|---|---:|---|
-| Precavemen | Earlier human populations with relatively simple material technology; exact biological classification unresolved | 4 | Woodlands |
-| Neanderthals | Distinct human lineage with inherited traits and independent cultural development | 6 | Rocky hills |
-| Denisovans | Distinct archaic human lineage with inherited traits | 4 | Mountainous outskirts |
-| Cavemen | Primarily inhabit natural caves and rock shelters | 5 | Natural caves |
-| Primitive nomads | Move between temporary camps following seasonal resources | 6 | Open grasslands |
-| Tribal humans | Organized communities with shared traditions and knowledge | 8 | Woodland camp |
-| Early settlers | Permanent shelters and small settlements | 10 | Earthen-house settlement |
-| Advanced prehistoric humans | More developed construction, crafting, storage and material-processing knowledge | 5 | Riverside community |
-| Early agricultural humans | Cultivate plants and domesticate animals where those discoveries exist | 6 | Fertile plains |
-| Total | Excludes player | 54 | |
+| Precavemen | Earlier human populations with relatively simple material technology; exact biological classification unresolved | 1 | Woodlands |
+| Neanderthals | Distinct human lineage with inherited traits and independent cultural development | 1 | Rocky hills |
+| Denisovans | Distinct archaic human lineage with inherited traits | 1 | Mountainous outskirts |
+| Cavemen | Primarily inhabit natural caves and rock shelters | 1 | Natural caves |
+| Primitive nomads | Move between temporary camps following seasonal resources | 1 | Open grasslands |
+| Tribal humans | Organized communities with shared traditions and knowledge | 1 | Woodland camp |
+| Early settlers | Permanent shelters and small settlements | 1 | Earthen-house settlement |
+| Advanced prehistoric humans | More developed construction, crafting, storage and material-processing knowledge | 1 | Riverside community |
+| Early agricultural humans | Cultivate plants and domesticate animals where those discoveries exist | 1 | Fertile plains |
+| Total | Excludes player | 9 | |
 
 - Separate biological lineage and inherited traits from technological knowledge, housing, lifestyle, culture and group affiliation. These latter classifications can overlap and change; mixed ancestry is supported. Do not impose ancestry-based intelligence or technological ceilings.
 - Seed distinct individuals, resources, knowledge, traditions and community relationships; thereafter simulate independent behavior, family continuity, migration, discovery and knowledge exchange. Agricultural knowledge is local to populations that possess it, not a universal unlock.
 - Player begins independently in the wilderness of an already inhabited world. Preserve the distant earthen-house settlement requirement.
 - Historical coexistence of Neanderthals, Denisovans and agricultural mud-brick settlements is an alternate-history premise, not a claim of documented contemporaneity. Research plausible biology, environments and material culture; exact date, geography and precaveman lineage remain open. Extinction and later survival are emergent rather than scripted.
-- Validate save/reload of overlapping memberships, individual knowledge, inherited traits and population changes. Profile offline simulation performance with the proposed 54 NPCs; adjust seed counts only as needed and document changes.
+- Validate save/reload of overlapping memberships, individual knowledge, inherited traits and population changes. Profile offline simulation performance with the proposed 9 NPCs; adjust seed counts only as needed and document changes.
 
 
 ## Detailed system contracts — proposed implementation baseline
@@ -129,7 +129,7 @@ The following contracts elaborate existing requirements. Data names are illustra
 - Harvesting changes actual available resources. Regrowth requires time and suitable conditions. Population pressure, weather and harvesting affect availability. Do not respawn harvested objects merely because a region unloaded.
 - Water, terrain and vegetation should influence travel and settlement decisions. Exact hydrology and climate model are open; begin with coherent bounded simulation rather than decorative systems pretending to be complete.
 - Seed population profiles with independent knowledge sets, relationships, inventories and existing dwellings. Do not create nine mutually exclusive species or assign every member identical behavior. Seeded objects must be represented by normal world entities, not privileged scenery.
-- The initial 54 NPCs are a prototype population, not a claim of long-term demographic viability. Evaluate age distribution, kinship, resource capacity and future population growth before finalizing seed demographics.
+- The initial 9 NPCs are a prototype population, not a claim of long-term demographic viability. Evaluate age distribution, kinship, resource capacity and future population growth before finalizing seed demographics.
 
 ### First-person embodiment and interaction
 - Player viewpoint is first-person with a physical position, orientation, collision volume and movement state. Camera orientation and movement input are distinct from inventory and interaction state.
@@ -149,12 +149,12 @@ The following contracts elaborate existing requirements. Data names are illustra
 - NPC construction uses the same material costs, geometry constraints and world edits. NPCs may use reusable plans as goals, but a plan cannot instantiate a finished building without the corresponding material operations.
 
 ### Shelter, house and home recognition
-- Evaluate actual floor regions and overhead rain protection using terrain and placed objects. A qualifying dry floor region is a shelter. A qualifying shelter with a functional door is a house. A qualifying shelter or house with a bed slept in by a person is that person's home.
+- Evaluate actual floor regions and overhead rain protection using terrain and placed objects. A usable floor region protected from direct rainfall is a shelter, even if intercepted rain subsequently drips through porous materials. A qualifying shelter with a functional door is a house. A qualifying shelter or house with a bed slept in by a person is that person's home.
 - These are separate derived predicates: shelter, house, personal home association. A cave may be a shelter; adding a door can make it a house. A bed outdoors does not establish a home.
 - Proposed implementation: identify connected usable floor regions and evaluate rain exposure against geometry; associate doors with actual entrances rather than merely counting nearby door objects. Exact coverage tolerance, floor sampling and door-open weather semantics require prototype testing.
 - Recompute affected regions after terrain edits, placement, removal or door changes. Roof removal can invalidate shelter status; restoring protection can restore it. Weather need not be actively raining to test potential rain exposure.
 - Record bed identity, sleeper identity and sleep event. Home recognition is not legal ownership; multiple people can share a home. Rules for multiple homes, bed relocation and stale home associations remain open.
-- Acceptance cases: uncovered bed fails; dry cave passes shelter; dry shelter with door passes house; sleeping in qualifying structure establishes home; removing rain protection invalidates qualification; save/reload preserves the sleep record and derived classification.
+- Acceptance cases: uncovered bed fails; covered cave passes shelter; qualifying covered shelter with door passes house; sleeping in qualifying structure establishes home; removing rain protection invalidates qualification; save/reload preserves the sleep record and derived classification.
 
 ### Objects, inventory and resource accounting
 - Distinguish item definition from item instance. Definitions specify material category, permitted operations and visual representation; instances hold quantity or dimensions, condition, location, owner and history as needed.
@@ -222,7 +222,7 @@ The following contracts elaborate existing requirements. Data names are illustra
 - Maintain asset manifest with source URL, author, license, redistribution terms, modifications, scale, material and collision metadata. Do not import incompatible licenses or assume downloadable means redistributable.
 - Terrain, vegetation, stones and material variants may use procedural generation; characters, animals and functional objects may use authored assets. All must look like one game. Exact engine, renderer and asset formats remain open.
 - Functional objects need appropriate pivots, interaction points, collision and state variants. Visual changes must reflect actual state rather than decorative inconsistencies.
-- Profile frame time, memory, simulation tick duration, inference latency, region loading and save size with 54 seeded NPCs. Establish measured budgets after engine/hardware selection; no invented performance guarantees.
+- Profile frame time, memory, simulation tick duration, inference latency, region loading and save size with 9 seeded NPCs. Establish measured budgets after engine/hardware selection; no invented performance guarantees.
 
 ### Implementation sequence and release verification
 1. Audit existing C# project and preserve reusable menu/world/save concepts; isolate legacy scenario and fixtures.
@@ -353,7 +353,7 @@ H. Era extension: a later capability is installed into the shared core. Existing
 - For each system maintain requirement identifiers, implementation references, test fixtures, expected/actual outcomes and known limitations. A documentation commit is not implementation evidence.
 - Test both positive and negative cases, interrupted actions, simultaneous requests, save/reload boundaries and interactions between systems. Prefer deterministic fixtures before large stochastic runs.
 - Use synthetic worlds for regression testing; do not alter existing player saves. Record seed, simulation duration, schema version and configuration for reproducibility.
-- Establish performance measurements before fixing numerical limits. The 54-NPC seed is a provisional target; scaling, demographic viability and local inference costs remain unverified.
+- Establish performance measurements before fixing numerical limits. The 9-NPC seed is a provisional target; scaling, demographic viability and local inference costs remain unverified.
 - Decisions requiring confirmation: language interface, memory retention budgets, relationship variables, household conventions, economic valuation, animal species roster, agricultural parameters, calendar representation and future-era boundaries. These proposals must not override confirmed controls, housing predicates, three crafting systems or overlapping group classifications.
 
 
@@ -500,3 +500,93 @@ All newly proposed defaults below are subject to review. Confirmed design decisi
 - Interface/input: open each GUI during an ongoing world action and verify documented pause/cancel behavior, no accidental placement, and correct input focus.
 - Priority discussion: moment-to-moment first-person interaction and inventory (pickup, holding, carrying, hotbar, placement freedom and interaction key), followed by character creation/start conditions, survival HUD and time/pause behavior, world scale and historical geography, then detailed crafting workspace layout.
 - Maintain a decision register distinguishing confirmed user decisions, proposed defaults, historical research questions and implementation choices. Do not mark an unresolved proposal as approved merely because it appears in this document.
+
+
+## Fourth specification pass — physical materials and first-build scope
+
+### Design philosophy and release scope
+- Translate real-world behavior into coherent playable systems: properties before purposes, simulation before scripted outcomes, simplification without contradiction. A material can acquire a new use through its placement and interactions without requiring a separately named item for each purpose.
+- First build is the actual game's foundation, not a disposable demo. Limit quantity of content while retaining extensible architecture, persistent state and functioning cross-system behavior.
+- Exactly one initial NPC from each of the nine established population profiles, nine total excluding player. This supersedes the previous proposed 54-person seed. These are individual people with shared NPC core, distinct individual policies, memory and knowledge. Do not pretend nine individuals constitute demographically viable civilizations. Future population expansion uses the same architecture.
+- Initial geography remains a grassy/sandy region with a small earthen-house settlement at meaningful distance. Exact allocation of nine individuals among dwellings and locations remains open; do not add unapproved background inhabitants to satisfy settlement appearance.
+- First build includes actual first-person interaction, physics, material placement, contextual connections, finite inventory, basic crafting, weather and housing recognition, navigation and persistence. Advanced ecology, hydrology and manufacturing can begin with bounded approximations and expand without replacing identities or saves.
+
+### Asset fidelity and enhancement
+- Maintain cohesive low-poly geometry and textured PC RPG aesthetic within the established 2000–2010 visual reference range. User approves enhancing source textures, potentially up to 64x where useful, to achieve much clearer rendered assets such as a tree with a 720p-quality appearance.
+- Texture resolution, screen resolution and polygon count are independent. Do not interpret 64x as a mandatory multiplier for every image or 720p as a required texture dimension. Choose resolution by projected screen size, source quality, material needs and measured memory budget.
+- Proposed pipeline: inspect licensed source, normalize scale and orientation, enhance or regenerate surface detail, preserve UV compatibility, create appropriate mipmaps and collision representation, compare in shared lighting, record modifications and licensing. Keep original sources separate from derived assets.
+- Maintain visual coherence between vegetation, characters, buildings, terrain and handheld objects. The minimap renders these same assets from above, not substitute cartoon artwork. Test distant and close views for consistency, shimmering, memory and frame cost.
+
+### Hybrid inventory and physical possession
+- Combine convenient finite Minecraft-like stored inventory with Skyrim-like weight accounting and actual physical carrying locations. Holding an object is a form of inventory possession, not an independent copy of that object.
+- An item can occupy a hand, compatible storage location, container or world position. Maintain one authoritative instance and explicit location. A pickup can select a hand when the item requires physical holding; small compatible objects may enter stored inventory.
+- Carrying eligibility depends on total mass, dimensions, free hands and available compatible storage. No unlimited abstract storage. Exact initial capacity, weight thresholds, pocket abstraction, hand occupancy rules and hotbar design remain open.
+- Distinguish stick from branch and log as separate material classes with meaningful dimensions and handling properties. Sticks can fit regular inventory; full branches may require hand carrying or consolidation; logs use appropriate physical handling. Exact size boundaries are data-driven and not yet fixed.
+- Proposed object fields: instance ID, definition ID, dimensions, mass, condition, material composition, location/parent, orientation, physical state and provenance. Storage capability describes permitted sizes and available capacity rather than merely item count.
+- Bundling consolidates multiple branches into a single carryable composite while retaining their constituent identities and mass. It improves handling, not weight. Multiple bundles may be carried only when weight and storage/hand rules allow. No magical multiplication of storage.
+- Containers and later transport technology extend capacity through actual capabilities. Baskets, bags, carts and vehicles remain expandable systems, not automatic first-build requirements.
+- Tests: sticks fit compatible storage; oversized branch requires valid carrying location; full inventory rejects pickup without deleting world item; held item appears once in inventory; bundle preserves constituent count and mass; placing/dropping transfers rather than duplicates; save/reload preserves contents and hand state.
+
+### Branch bundle as reusable physical material
+- Confirmed shape is a roughly cylindrical bundle of branches, not a flat panel. It functions as a primitive log-like material with lower structural performance and potentially greater permeability than a solid log.
+- Bundle is an ordinary physical composite, not a specialized wall, roof or floor prefab. It may be positioned horizontally, vertically or at other permitted orientations using the shared placement and connection system.
+- Supported gameplay uses include carrying/storage, wall and floor assemblies, roof coverage, barriers and abstract fuel-state simulation. Use depends on actual physical placement and state, not an exclusive item category.
+- Preserve the original constituent branches and their material properties through assembly, movement and disassembly. A bundle can join a larger assembly without losing its identity. Removing a bundle does not automatically separate its contents.
+- Proposed properties include aggregate mass, bounds, rigidity, connection compatibility, surface coverage, permeability, condition and environmental state. Derive composite values from constituents and connections where feasible; avoid arbitrary upgrade tiers.
+- Fire is an abstract simulated material state; combustible objects can change state and be consumed by the game simulation. No separate fuel-only bundle asset is required. Exact combustion model remains open.
+- Tests: identical bundle definition works in inventory and construction; rotation changes geometry; connected bundle can be detached intact; disassembly conserves recoverable constituents; material degradation changes relevant properties.
+
+### Physics engine and world authority
+- Physics is required in the first playable build. World objects are not merely static scenery. Support gravity, collision, mass, friction, momentum, rotation and stable resting states. Buoyancy and structural support are required architectural capabilities; exact first-build fidelity remains open.
+- Godot 4/C# with Jolt is a candidate, not a selected engine. Unity/PhysX and other appropriate engines may be evaluated. Preserve simulation logic outside engine-specific adapters where practical.
+- Distinguish static terrain, independent dynamic objects, held objects, connected assemblies and sleeping physical bodies. Transitions must preserve identity, transform and appropriate velocity/state.
+- Use material-specific friction and collision representations. Avoid the common game-physics behavior where rough materials slide like ice or resting structures jitter indefinitely. Contextual snapping supplements rather than replaces physics.
+- Proposed fixed-step physics with bounded catch-up, stable ordering for authoritative gameplay events and interpolation for rendering. Do not promise bit-identical engine physics across hardware; persist committed transforms and connections.
+- Sleep stable assemblies to reduce processing, wake when disturbed or support changes. Avoid simulating every constituent as a fully independent active rigid body when an assembly is stationary.
+- Tests: unsupported objects fall; collisions respect solid surfaces; rough surfaces differ from slippery ones; held/released object transitions correctly; settled assemblies remain stable; disturbed objects wake; save/reload preserves stable state.
+
+### Contextual snapping and structural assembly
+- Confirmed intent: snapping compensates for shortcomings of simulated physical contact. It is not an automatic building blueprint, universal cubic grid, recipe completion threshold or invisible placement magnet that rescues unsupported throws.
+- A player may place materials deliberately or release/throw them loosely in the virtual world. Actual trajectory, landing orientation, contact and support determine whether an object settles, connects, or falls away. A missed placement may land on the interior floor instead of becoming part of the roof.
+- Proposed processing stages: ordinary dynamic motion; contact detection; candidate connection evaluation; stable settlement; persistent connection creation; assembly graph update; dependent geometry/environment updates. Candidate tolerances and stabilization timing require engine prototyping.
+- Candidate connections depend on compatible materials, actual contact, local orientation, support and relative motion. Limit corrective snapping to plausible local adjustment; do not teleport a branch across an open gap or manufacture missing material.
+- A loosely placed branch partially supported by an existing structure can remain in a plausible settled position through stabilization. Further compatible objects can connect to it. Coverage emerges progressively from the actual accumulated geometry, including perimeter coverage and later gap filling.
+- Bundles placed next to one another can form a coherent wall, floor or other connected assembly. No dedicated wall recipe is required. The same connection logic applies regardless of intended purpose.
+- Model assemblies as persistent graphs of constituent IDs and connection records. Each connection records participating objects and relative transform, with optional condition and support metadata. Assembly identity is separate from constituent identity.
+- When connected components merge, preserve all constituents. When removal splits the graph, create the resulting independent assemblies without duplication. Removing one object must not erase the entire structure or leave invisible collision behind.
+- Proposed compound collision or constrained bodies for stable assemblies. Rendering may batch geometry, but individual objects remain addressable for inspection, removal, repair and persistence. Assembly optimization must not flatten away material layers or gaps.
+- Structural support changes may cause components to become dynamic again. Exact strength thresholds and collapse model remain open. Avoid requiring engineering-grade calculations for ordinary gameplay.
+- Tests: supported loose material settles; unsupported material falls; nearby incompatible objects do not connect; no snap across an unsupported gap; different placement histories produce different geometry; connected wall acts coherently; individual removal preserves remaining objects; split/merge survives save/reload; NPC construction follows equivalent rules.
+
+### Material layering and environmental interaction
+- Materials may be added onto existing assemblies without replacing the underlying objects. A leaf covering over a branch roof remains a distinct material layer and improves simulated rain interception/permeability according to actual coverage.
+- Derived assembly properties may include mass, coverage, permeability, insulation, rigidity and condition. Distinguish these properties: a coherent structural assembly is not automatically impermeable, and a waterproof surface is not automatically structurally strong.
+- Proposed local surface sampling tracks coverage and gaps rather than assigning a single universal quality value to an entire building. Environmental queries use actual geometry and material properties.
+- Layer additions/removals update visual geometry, collision where relevant, rain behavior, assembly mass and minimap appearance. Existing branches remain present beneath covering materials.
+- Physical barriers may influence animal movement, fish movement and simulated water flow depending on geometry and permeability. These are emergent in-game uses of ordinary assemblies, not specialized prefabricated objects.
+- Water should eventually have coherent depth, direction, flow and obstruction response. Begin with bounded abstract hydrology suitable for performance; exact fluid model, flood behavior and fish simulation scope remain open. No claim of real-world engineering accuracy.
+- Tests: adding covering changes permeability without replacing base objects; removing covering restores underlying properties; gaps remain meaningful; physical barrier affects simulated traversal/flow according to implemented model; unrelated structures are unaffected.
+
+### Revised shelter, house and home recognition
+- Supersedes any earlier wording requiring an absolutely dry floor. The qualifying criterion is interception of direct rainfall over a usable floor region. Rain redistributed by an overhead branch assembly may drip indirectly onto the floor without automatically disqualifying shelter.
+- Shelter: usable floor region with sufficient protection from direct rainfall. House: qualifying shelter with a functional door associated with its entrance. Home: qualifying shelter or house containing a bed in which the person has slept. Preserve shared player/NPC rules.
+- Distinguish direct exposure, intercepted/redistributed precipitation and resulting wetness. Floor moisture is a separate environmental quality metric. A basic branch roof can qualify even when porous; leaves improve protection rather than unlock house status.
+- Proposed evaluator samples potential direct rainfall against overhead geometry, identifies coherent covered regions and associates actual entrances/doors. Exact coverage threshold, treatment of wind-driven rain, gaps and open doors require tests and user review.
+- No mandatory weather event is required to evaluate potential protection. Classification derives from physical state even during clear weather. Actual rainfall updates wetness and environmental conditions separately.
+- Do not classify an uncovered bed or walls alone as a shelter. A large exposed opening may invalidate affected floor coverage; incidental indirect dripping alone does not. A cave can qualify through natural overhead geometry.
+- Recompute only affected regions after assembly changes, terrain edits, door changes or removal of cover. Preserve historical sleep records even when current qualification is lost. Exact automatic restoration of home association after repair remains a decision.
+- Quality metrics are independent from binary classification: rain interception, indirect leakage, wind exposure, thermal conditions and structural condition may affect comfort and NPC preferences without requiring arbitrary house tiers.
+- Acceptance: uncovered floor fails; basic connected branch roof intercepting direct rain qualifies as shelter; adding door qualifies as house; indirect drips do not invalidate; sleeping in bed establishes home; adding leaves improves weather protection without changing classification; removing enough overhead material invalidates affected coverage; save/reload reproduces classification.
+
+### Crafting interface reference and first-build restraint
+- TerraFirmaCraft's interactive pattern-shaping concept is a gameplay reference. Implement original code, artwork and interface rather than copying proprietary assets or source without applicable permission/license review.
+- Preserve Internal Crafting Tree, Recipe Book GUI and Crafting Book GUI as separate responsibilities. A reusable abstract material-shaping interface can retain partially processed items and feed the assembly system. Exact pattern dimensions and interface layout remain open.
+- Keep first-build recipe/material library small and functional. Do not confuse broad architectural capability with a requirement to ship every historical manufacturing process immediately.
+
+### Cross-system release verification
+- Scenario 1: acquire small stored objects and a held branch, consolidate compatible branches, verify capacity and mass, place bundle, reconnect and remove it, reload and verify constituent identity.
+- Scenario 2: release virtual materials toward a structure with different landing outcomes; supported contact can stabilize, unsupported material falls, successful connections form actual coverage without a prefab replacement.
+- Scenario 3: connected branch roof qualifies under direct-rain rule, door establishes house, bed sleep establishes home, leaf layer improves permeability, roof removal updates qualification and map.
+- Scenario 4: seed exactly nine NPCs with distinct identities and appropriate knowledge, verify independent actions, memory, shared physical rules and persistence. Additional population stress tests are separate from default world population.
+- Scenario 5: compare enhanced assets in first-person and approved overhead minimap views; verify same actual geometry, stable collision and coherent visual style.
+- All scenarios are proposed acceptance tests, not completed execution results. Engine choice, initial inventory capacity, snap tolerances, water model and exact asset budget remain open.
