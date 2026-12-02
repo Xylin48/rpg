@@ -1,7 +1,7 @@
 # Life Sim RPG — rebuild requirements
 
 ## Vision
-Native first-person 3D open-world life simulation. No predetermined storyline, chosen protagonist, or mandatory civilization progression. Every person lives an independent life. Preserve useful C# menu/world separation and JSON persistence concepts from the original project; retire the fixed 547 BCE scenario, fixed age/class and text-only gameplay. Existing saves must not be silently overwritten.
+Native first-person 3D open-world life simulation. No predetermined storyline, chosen protagonist, or mandatory civilization progression. Every person lives an independent life. Preserve useful C# menu/world separation and JSON persistence concepts from the original project; retire the fixed 547 BCE scenario, predetermined age/class defaults and text-only gameplay; retain age and meaningful individual classification systems. Existing saves must not be silently overwritten.
 
 ## Initial release
 - Begin in prehistory with established humans, fire, language and basic tools; exact date and region remain open. Research historically plausible transitional grassland and sandy terrain, flora, fauna and architecture.
@@ -30,3 +30,11 @@ Organic, asynchronous technological discovery and cultural change: food storage/
 6. Integrate coherent licensed assets and validate performance, save continuity and independent NPC activity.
 
 This is a requirements baseline, not a claim that the features are implemented.
+
+## Human identity, inheritance and generations
+- Every player and NPC has a persistent unique identity, birth date, advancing age, ancestry and family relationships.
+- Separate stable inherited biological traits (genetic ancestry, pigmentation, natural hair/eye color, genetic predispositions) from changing physical state and learned/social characteristics.
+- Offspring inherit a combination of parental biological traits with variation; each child has a distinct identity, developmental history, personality, memory and behavior. Do not copy parental memories or learned skills as genetic traits.
+- Culture, language, occupation, community membership and social status are acquired or changed through life, not genetically determined. Classification must not impose ancestry-based ability rankings.
+- Preserve parent/child links and trait data across saves and generations. Use age-appropriate life stages and abstract family/offspring simulation.
+- Exact genetics model, initial player age selection and classification fields remain to be designed.
