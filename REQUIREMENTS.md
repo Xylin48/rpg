@@ -590,3 +590,64 @@ All newly proposed defaults below are subject to review. Confirmed design decisi
 - Scenario 4: seed exactly nine NPCs with distinct identities and appropriate knowledge, verify independent actions, memory, shared physical rules and persistence. Additional population stress tests are separate from default world population.
 - Scenario 5: compare enhanced assets in first-person and approved overhead minimap views; verify same actual geometry, stable collision and coherent visual style.
 - All scenarios are proposed acceptance tests, not completed execution results. Engine choice, initial inventory capacity, snap tolerances, water model and exact asset budget remain open.
+
+
+## Release scope clarification — first build versus mature game
+This section is additive. Existing population counts and earlier requirements remain unchanged. Distinguish initial playable scope from long-term architectural capability and mature-game content. The first build is not a demo, and later expansion is not a replacement of its simulation.
+
+### Population scope
+- First build: exactly one individual of each of the nine established population profiles, excluding the player. This establishes functioning shared NPC capabilities and distinct individual behavior, identity, memory and knowledge.
+- Preserve the earlier 54-person expansion proposal as a historical planning target for a subsequent populated-world milestone, not as a replacement for the nine-person first build or a final population cap. The earlier distribution was 4 precavemen, 6 Neanderthals, 4 Denisovans, 5 cavemen, 6 primitive nomads, 8 tribal humans, 10 early settlers, 5 advanced prehistoric humans and 6 early agricultural humans.
+- Mature game: populations can grow, migrate, form families, establish groups and settlements, and change over generations. Exact final starting population, regional densities and simulation capacity remain undecided. No fixed maximum is established by the initial seed.
+- A population profile is not a species-only classification or a hardcoded personality. Preserve the distinctions among ancestry, lifestyle, cultural membership and acquired knowledge.
+- Expansion must use the same NPC core, individual behavior contracts and persistence format. Adding residents must not reset existing people or grant universal knowledge.
+
+### Scope matrix
+| System | First playable build | Mature-game target |
+|---|---|---|
+| World | One coherent grassy/sandy starting region, editable terrain, basic settlement | Connected diverse regions, evolving geography and long historical continuity |
+| People | Nine distinct seeded NPCs, independent memory and basic activities | Generations, larger populations, complex communities and individual histories |
+| Physics | Functional rigid-body motion, contact, stable assemblies and persistence | Scalable assemblies, richer environmental and material interactions |
+| Construction | Small material library, contextual snapping, walls/floors/roof assemblies | Diverse architecture, infrastructure and monumental construction from materials |
+| Inventory | Hands, finite compatible storage, mass and bundles | Diverse containers, clothing storage, transport and logistics |
+| Crafting | Small functional discovery, reference and interactive assembly library | Extensive era-appropriate manufacturing and knowledge transmission |
+| Housing | Direct-rain interception, door and sleep rules | Rich comfort, maintenance, household and environmental quality simulation |
+| Weather/water | Basic coherent environmental states and bounded interactions | Expanded hydrology, climate, seasonal effects and ecological feedback |
+| Navigation | Approved circular and 3:2 views, live geometry, scale controls and map item | Expanded cartography, historical maps and later technologies |
+| Assets | Small cohesive enhanced low-poly library | Broad historically appropriate library with consistent visual fidelity |
+| Economy | Basic possession, resource transfers and exchange | Local economies, institutions and later financial systems |
+| Persistence | Save/reload authoritative entities, terrain, assemblies and individual state | Long-lived worlds, migrations, historical records and compatible expansions |
+
+### First-build completeness criteria
+- Each included mechanic must work end to end, not merely have a menu, stub or decorative representation. A limited content library is acceptable; broken identity, resource conservation or save/reload is not.
+- A player can enter the world, move, interact with ordinary materials, carry compatible objects, use the basic crafting interfaces, place and remove materials, establish a qualifying shelter or house and use navigation.
+- NPCs are real independent simulation participants. Each of the nine has a stable identity, meaningful starting knowledge, basic perception, activity selection and persistent memory. More complex social behavior can be expanded later.
+- First-build housing, inventory and physics use the same authoritative objects. A material placed in the world is no longer simultaneously carried; a removed material updates assembly, collision, map and housing state.
+- First-build navigation includes the approved 46-foot circular and 57-foot rounded 3:2 defaults, eight directions, actual overhead world imagery, physical map possession upgrade, keyboard zoom and full-screen scale synchronization.
+- First-build acceptance requires observable behavior and save/reload checks. A successful compile alone does not demonstrate a functioning system.
+
+### Expansion contracts and compatibility
+- Add new material definitions and capabilities through versioned data and shared services. Avoid hardcoding the first nine people, one region or initial material list into core simulation logic.
+- New content may add object properties, recipes, population profiles, institutions or environmental rules without rewriting existing identities. Use explicit migration for schema changes.
+- Existing assemblies retain constituent IDs and transforms when new materials or construction capabilities are introduced. Existing objects do not become newer objects merely because technology progresses.
+- Introduce new shared NPC capabilities centrally while preserving individual policies, memories and local knowledge. An economy update may enable new activities without forcing every NPC to adopt them.
+- Historical progression is not a release schedule imposed on the world. Software updates introduce capabilities; in-world people discover and use them according to their circumstances and knowledge.
+- Mature-game systems should remain optional or locally relevant where appropriate. A prehistoric person does not gain modern banking, cartography or manufacturing knowledge merely because those features exist in the installed game.
+
+### Simulation depth and performance planning
+- Separate content quantity, behavioral fidelity and runtime simulation detail. Nine NPCs can have meaningful individual behavior even while the initial world is small.
+- Proposed simulation detail tiers: active nearby actors and physical objects; distant actors with summarized but persistent activities; inactive stable geometry represented by saved authoritative state. Exact scheduling and transitions require profiling.
+- Never treat unloading as deletion. Distant activity must conserve time, resources, identity and meaningful consequences. Returning to a region should reveal the results of elapsed simulation rather than a regenerated scene.
+- Stable structural assemblies may use compound collision and sleeping bodies while retaining constituent records. Wake or recompute affected components after disturbance.
+- Measure performance separately for rendering, physics, NPC inference, navigation, world streaming and persistence. Establish budgets from actual tests before selecting final population limits.
+- Scale testing should progress from nine individuals to the historical 54-person proposal and larger synthetic populations as appropriate. Stress-test populations are not changes to default game content.
+
+### Release gates and decision tracking
+- Foundation gate: first-person movement, authoritative world objects, physics, finite inventory and reliable persistence.
+- Construction gate: material placement, contextual connections, reversible assemblies, direct-rain housing recognition and live minimap updates.
+- Crafting gate: independent knowledge tree, recipe reference and interactive manufacturing with resource accounting.
+- Population gate: nine independent NPCs with shared capabilities and distinct identities, memory and activities.
+- Integration gate: cross-system scenarios run in the actual selected engine, including save/reload and interrupted operations.
+- Expansion gates: additional assets, populated regions, family and group continuity, deeper ecology and historical institutions. Sequence remains subject to user review.
+- Track each requirement as confirmed, proposed, implemented, verified or deferred. A deferred mature-game feature must not be mistaken for a failed first-build requirement; a required first-build feature must not be silently deferred.
+- Engine, initial inventory capacity, exact interaction bindings, snapping tolerances, historical geography, final population targets and simulation budgets remain unresolved. No implementation or verification is claimed by this specification.
