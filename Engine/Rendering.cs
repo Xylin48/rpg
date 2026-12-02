@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 namespace LifeSim.Engine;
 
-public sealed record RenderInstance(Guid EntityId, Position Position, VisualAsset Visual);
+public sealed record RenderInstance(Guid EntityId, Position Position, VisualAsset Visual, Position Rotation = default);
 public sealed record RenderFrame(Guid WorldId, long Tick, IReadOnlyList<RenderInstance> Instances);
 public interface IRenderBackend : IDisposable
 {
@@ -16,7 +16,7 @@ public sealed class RenderScene
     {
         var instances = new List<RenderInstance>();
         foreach (var entity in world.Entities)
-            instances.Add(new RenderInstance(entity.Id, entity.Position, visuals.Get(entity.Asset)));
+            instances.Add(new RenderInstance(entity.Id, entity.Position, visuals.Get(entity.Asset), entity.Rotation));
         return new RenderFrame(world.WorldId, world.Tick, instances.AsReadOnly());
     }
 }
