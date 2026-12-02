@@ -1281,3 +1281,313 @@ This additive pass elaborates the previously documented economy, ownership and e
 - Open decisions include land claim conventions, barter interface, valuation model, household allocation, occupation recognition, transport abstraction, measurement standards, currency emergence, inheritance conventions and institutional accounting.
 - This pass is documentation only. No gameplay code, runtime verification or historical source research is claimed.
 
+## Ninth comprehensive specification pass — living ecology, agriculture, animals, climate and environmental history
+
+This additive pass consolidates the approved ecological direction and the subsequent plant-transplanting decision into a single subsystem specification. It supersedes any earlier implication that planting necessarily consumes seeds: existing living plants may be relocated before seed propagation is known or available. Preserve every previous specification section, the nine-person first build, the separate 54-person expansion proposal and the open-ended mature population. The approved transplant rules are gameplay abstractions, not universal botanical facts. Other numerical parameters, species rosters, algorithms and release allocations below are proposals unless explicitly identified as approved.
+
+### 1. Ecological authority and independent world operation
+
+- Nature is an independently functioning simulation. Plants, animals, soils, water and weather do not exist merely to supply the player with resources. Their state progresses when the player is absent, subject to the same authoritative chronology and bounded simulation policy used by NPCs.
+- Maintain a distinction between ecological definitions, individual living instances, aggregated populations, habitat regions and observed knowledge. A species definition is not a population count; a population count is not proof that an individual animal is at a particular position.
+- World initialization may seed established vegetation, animals and agricultural practices appropriate to the fictional starting region. After initialization, ordinary population change must derive from reproduction, growth, movement, mortality, environmental processes and documented exceptional events, rather than unconditional respawning.
+- The starting region remains grassy and sandy with a discoverable earthen-house settlement at a meaningful distance from the player. Exact geography, historical period, species roster and climate require research before asset and content selection. The alternate-history coexistence of human profiles remains an intentional design choice.
+- Ecology should connect to physical terrain, material construction, survival, crafting, inventory, economy, cartography, NPC memory, culture and historical continuity. Avoid implementing a separate farming minigame whose outputs ignore the world resource system.
+- Proposed authoritative components: EcologyClock, HabitatRegistry, PlantLifecycle, AnimalLifecycle, PopulationAccounting, SoilState, Hydrology, WeatherState, LandUseHistory and AgriculturalKnowledge. These names describe responsibilities, not approved class names or engine selection.
+- Define each process's simulation owner and last processed interval. An unloaded region must not stop growing crops, and loading it must not process the same growth interval twice.
+- Random events affecting persistent state must have recorded or reproducible outcomes. A reload must not reroll a committed transplant result, birth, mortality event or weather episode.
+- Acceptance: an unattended plant grows or declines according to elapsed conditions; animals remain accounted for after unloading; human resource extraction affects subsequent availability; world time and ecological time agree; no player-centered respawn restores depleted resources without a legitimate source.
+
+### 2. Species definitions, individuals and environmental compatibility
+
+- Proposed plant and animal definitions describe stable biological characteristics and tunable game parameters: growth stages, life expectancy ranges, habitat preferences, seasonal behavior, reproduction conditions, environmental tolerances and resource relationships.
+- Individual instances carry stable identity, species reference, birth or germination time, age, life stage, condition, current location and relevant inherited or acquired traits. Individual variation must not require copying the entire species definition into each save record.
+- Distinguish inherited biological traits from learned behavior, temporary health conditions and environmental effects. A well-fed animal is not automatically genetically larger; a plant stunted by drought does not necessarily pass that acquired condition to offspring.
+- Species-specific tolerances are future refinements. The first-build plant transplant baseline remains the approved two-hour window and 50 percent fatal-shock probability. Do not silently replace it with a species-specific value before the refinement is approved.
+- Historical distribution should constrain ordinary initial species placement once geography is chosen. Later trade, migration, cultivation and environmental changes can introduce species to new regions through actual world events.
+- Avoid treating every plant or animal as interchangeable. A tree, annual herb, perennial shrub and aquatic plant have different relevant lifecycle properties; a herd animal and solitary animal have different social behavior.
+- Proposed content validation checks compatible life-stage assets, habitat requirements, reproduction definitions, resource outputs, growth transitions and references. Missing definitions must be reported rather than replaced with an arbitrary unrelated species.
+- Acceptance: two individuals share a species definition while retaining different histories; acquired conditions remain distinct from inherited traits; species introduced through travel remain traceable; content expansion preserves existing identities.
+
+### 3. Plant life before agriculture
+
+- Wild vegetation exists independently of player planting and NPC agricultural knowledge. Plants grow, mature, produce reproductive material where appropriate, disperse, establish offspring, age and die according to modeled conditions.
+- A living plant is not simply a decorative mesh or an inventory stack of harvested resources. It has a persistent biological state and a physical representation appropriate to its stage.
+- Proposed plant state includes plant ID, species, germination or establishment timestamp, current stage, root state, hydration, vitality, nutrient condition, reproductive state, accumulated stress, location, caretaker associations and lineage where known.
+- Growth is based on elapsed simulation time and environmental suitability. Rendering, region loading and player proximity do not directly cause maturation. A plant may grow slowly, become dormant, recover or die.
+- A plant can be useful before producing seeds. Harvestable leaves, fruit, branches or other resources depend on species and stage. Harvesting must account for actual available material and its effect on the parent plant.
+- Distinguish partial harvest from removal of the entire plant. Removing a branch may reduce the plant's available biomass or change its geometry without necessarily killing it. Exact biological detail remains a tunable abstraction.
+- Natural reproductive events create new plant instances or accounted propagules only when conditions permit. Do not create offspring merely because the player enters a region.
+- Dead plants may remain as physical material, decompose or become part of soil processes according to their definition. Death does not automatically erase every physical object.
+- Acceptance: wild plants grow without farming knowledge; a plant's stage survives save/load; harvesting does not duplicate resources; offspring originate from accounted reproduction; plant death and physical removal remain distinct.
+
+### 4. Approved uprooting and transplanting mechanic
+
+- Confirmed user requirement: a living plant can be uprooted and replanted before it produces seeds. This enables cultivation through relocation independently of seed discovery.
+- Confirmed replanting window: two in-game hours measured from uprooting, using authoritative simulation time rather than wall-clock time, frame count or UI time.
+- Confirmed baseline: a transplanted plant has a 50 percent chance of fatal transplant shock. Poor care increases that risk. The baseline is a deliberate gameplay rule and does not claim that all real plants behave identically.
+- Preserve the original plant instance throughout uprooting, carrying and replanting. Its identity, age, maturity, lineage, health and relevant accumulated stress must not reset to a seedling.
+- Uprooting changes the plant's location and root state. The plant becomes a physical living object subject to carrying capacity, available hands, compatible storage and ordinary object transfer rules. It must not exist simultaneously in the ground and inventory.
+- Proposed state sequence: Rooted -> Uprooted -> InTransit or TemporarilyPlaced -> Replanted -> Establishing -> Established or Dead. State names are suggestions. Uprooting again does not erase prior stress or committed history.
+- Record uprootedAt and the applicable deadline. At the proposed inclusive boundary, elapsed time of exactly two hours remains within the window; after that the ordinary successful-transplant path is unavailable. The exact treatment of a plant that exceeds the window (immediate death versus irreversible decline) remains open; do not silently grant an extended window.
+- Pausing, saving, reloading, handing the plant to another person or changing regions must not reset the deadline. Any future time acceleration must advance the deadline consistently with the world clock.
+- Replanting requires a valid physical location and appropriate interaction with the terrain. The proposed planting transaction verifies the actual plant, current root state, available placement location and possession, then commits one location change.
+- Do not require the Seed Propagation discovery before a person can experiment with relocating an existing plant. Successful or failed observations can contribute to learning transplanting through the existing knowledge system.
+- The ordinary physical actions may be attempted before formal recipe knowledge exists. The Recipe Book can later document the discovered technique; the Crafting Book remains the interactive manufacture/processing interface where relevant. Planting itself is an embodied world action, not necessarily a crafting-menu operation.
+- Acceptance: an immature wild plant can be moved without seeds; its original ID and age remain; the two-hour timer survives handoff and reload; a late attempt cannot use the ordinary successful path; an uprooted plant occupies exactly one physical location.
+
+### 5. Transplant shock, care and reproducible outcomes
+
+- The baseline fatal-shock risk is 0.50 under the initial reference care conditions. Less adequate care increases risk above that baseline. The approved discussion does not establish that exceptional care can reduce risk below 50 percent; do not implement such a reduction without further approval.
+- Proposed risk factors include root damage, hydration deficit, elapsed uprooted time, unsuitable soil, environmental stress and inadequate aftercare. Each factor must derive from modeled state or actions rather than arbitrary hidden penalties.
+- A proposed first implementation uses a bounded monotonic risk function: baseline plus nonnegative penalties, capped at 100 percent. Exact penalty values, interactions and whether species-specific refinements later modify the baseline remain open.
+- Avoid repeatedly rolling the full fatal-shock probability every simulation tick. That would turn a nominal 50 percent baseline into near-certain mortality. Instead, define one transplant episode and a coherent outcome model.
+- Proposed outcome model: generate and persist one uniform random threshold per episode; evaluate accumulated or final risk against that threshold at the documented resolution point. This permits worsening care to increase risk without repeated independent full-probability rolls. Alternative statistically equivalent models are acceptable if they preserve the approved baseline.
+- The establishment period may expose visible stress before the final outcome. The player need not know immediately whether the plant will survive. Exact duration, symptoms, recovery behavior and the moment at which an outcome becomes irreversible remain open.
+- Distinguish fatal transplant shock from unrelated subsequent causes of mortality. A successfully established plant may later die from ordinary environmental conditions. Do not attribute every later death to the original transplant.
+- Good care should matter by avoiding additional risk and supporting ordinary growth. The game must not present the 50 percent outcome as proof that a real-world gardening method succeeds or fails at that rate.
+- NPCs use the same transplant mechanics and risk rules. Agricultural knowledge may improve their decisions about care and placement but must not exempt them from the biological system.
+- Proposed diagnostics record episode ID, plant ID, start time, replant time, relevant condition inputs, risk evaluation, random outcome reference and final establishment state. Normal gameplay may present observable symptoms rather than exposing exact hidden probability.
+- Acceptance: a large deterministic sample under baseline conditions approaches 50 percent fatal shock within a documented statistical tolerance; worse care does not reduce risk; no repeated tick rolls inflate mortality; save/load preserves the episode outcome; successful plants retain maturity; NPC and player transplant attempts follow equivalent rules.
+
+### 6. Seed propagation, natural reproduction and agricultural discovery
+
+- Seed propagation and transplanting are distinct discoverable concepts. Neither requires the other to have been discovered first. A community may cultivate relocated wild plants while remaining unaware of the relationship between seeds and new plants.
+- A seed or other reproductive material is a physical resource with identity or accounted quantity, species association, viability and provenance where relevant. Planting consumes or transforms the actual reproductive resource.
+- Natural reproduction can occur without anyone understanding it. Human knowledge does not switch biological reproduction on or off.
+- Proposed seed lifecycle: reproductive material forms, becomes available, disperses or is collected, remains viable or deteriorates, establishes under suitable conditions and produces a new plant instance. Exact germination and dormancy rules vary by definition.
+- A seedling receives its own identity and age. It is not a relocated copy of the parent. Lineage may be recorded when known to the engine, while characters only know what they observed or learned.
+- Discovery may arise through observing naturally emerging plants, comparing repeated outcomes, experimenting or learning from another person. A successful event is evidence, not automatic universal knowledge.
+- The Internal Crafting Tree tracks relevant agricultural concepts and prerequisites. The Recipe Book GUI presents learned guidance. Physical planting and care still require actual materials, locations and time.
+- NPCs may independently discover propagation, teach it, misunderstand it or develop alternative agricultural practices. No global technology unlock grants every settlement the same knowledge.
+- Future plant propagation methods may extend the system where biologically appropriate. Do not assume every plant reproduces through seeds or that every detached part can become a new plant.
+- Acceptance: transplanting works without seed knowledge; seed propagation can be learned independently; planted material is consumed once; offspring have distinct identity; natural reproduction continues without human observation; knowledge spreads only through legitimate learning.
+
+### 7. Cultivation, plant care and persistent agricultural land
+
+- Cultivation emerges from ordinary actions: relocating plants, planting reproductive material, tending vegetation and modifying land. A field is a recognizable use of actual terrain, not a required prefab object that alone permits growth.
+- A cultivated area may contain individually tracked plants or explicitly accounted crop populations. Preserve the actual spatial relationship between plants, soil, water and structures.
+- Proposed soil state includes texture or material category, moisture, nutrient availability, organic matter, drainage, disturbance and relevant contamination or salinity abstractions. Exact parameters and chemistry depth remain open.
+- Plant suitability depends on species, growth stage, local soil, sunlight, temperature, moisture and accumulated stress. Avoid a universal growth rate independent of conditions.
+- Watering, maintenance and soil modification are physical activities with resource and time costs. A watering action must reference an actual water source or carried quantity where the chosen abstraction requires it.
+- Roofs, trees and terrain can alter sunlight and rainfall reaching plants. Use the same authoritative geometry and environmental state as shelter and shadow systems where practical.
+- Crop maturity and yield depend on modeled growth rather than a fixed UI timer alone. Harvest can be partial, repeated or terminal depending on species.
+- Cultivated land may be abandoned. Plants continue their biological processes; unmanaged vegetation, soil changes and deterioration may alter the plot over time.
+- Caretaker association is distinct from ownership. Multiple people may tend one plot; a person may own land without personally maintaining its plants.
+- Acceptance: a relocated plant grows outside a designated farm zone; shade and moisture affect growth consistently; unattended fields continue changing; harvest produces accounted resources; abandoned plots remain part of environmental history.
+
+### 8. Plant inheritance, selection and domesticated varieties
+
+- Domesticated plants are a long-term population and cultivation outcome, not a single recipe unlock that instantly changes every wild plant of a species.
+- Proposed inheritance model supports bounded variation in relevant biological traits, such as growth timing, yield potential, environmental tolerance and reproductive characteristics. Exact genetic abstraction and mutation rates remain open.
+- Offspring inherit biological tendencies with variation. Acquired stress, individual memories and human knowledge are not genetic traits. Distinguish genetic potential from observed performance under current conditions.
+- Repeated cultivation and differential reproduction may change the distribution of traits across generations. Communities may preserve different varieties based on their environments, preferences and available plant lineages.
+- A named variety is a cultural and biological classification that may be recognized locally. Its name does not itself change the plant's traits. Different communities may use different names for related populations.
+- Preserve lineage and population provenance where feasible without requiring exhaustive real-world genomic simulation. Aggregate distant populations may store trait distributions rather than individual genomes.
+- Cross-region movement of cultivated plants can introduce new lineages through actual trade or migration. Do not spawn a variety globally merely because one settlement developed it.
+- Acceptance: offspring differ within bounded species rules; environmental effects do not automatically become inherited traits; selection acts across generations; distinct communities can maintain distinct varieties; existing wild populations remain unchanged unless affected by actual reproduction or movement.
+
+### 9. Animal architecture and individual biological state
+
+- Approved ecological direction: animals have their own needs, age, life stage, health, fatigue, location, familiarity, social behavior and reproductive history where relevant. They are not static resource dispensers.
+- Use a shared animal behavior core with species-specific behavior definitions and individual state. This is conceptually similar to the shared NPC core but should be considerably lighter computationally. Do not require a full language model for each animal.
+- Proposed state includes animal ID, species, birth time, life stage, inherited traits, current needs, condition, location, activity, known habitat features, learned associations, social group and reproductive state.
+- Distinguish species tendencies from individual history. Animals of the same species can respond differently because of age, condition, familiarity and previous experiences.
+- Behavior selection may use lightweight state machines, utility scoring or behavior trees. Exact algorithm remains open. Actions must be constrained by actual movement, perception, environment and capability.
+- Animals perceive nearby environmental cues through species-appropriate abstractions. They do not automatically know every water source, human location or future event.
+- Needs motivate ordinary routines such as seeking food, water, rest, shelter or social contact. An animal can change its plan when conditions change.
+- Maintain physical identity for animals interacting with people, owned or associated animals and historically significant individuals. Aggregation of distant populations must not erase those identities.
+- Acceptance: two animals of one species can have different routines; hunger and thirst influence behavior; an animal can remember a familiar location; active and distant simulation preserve individual identity where required.
+
+### 10. Animal movement, habitat and learned associations
+
+- Habitat use depends on accessible resources, environmental conditions, species behavior and individual familiarity. An animal may repeatedly visit a pond, feeding area or resting place.
+- Disturbance can change habitat use. If a familiar resource becomes inaccessible or unsuitable, the animal may seek another location rather than disappearing and being replaced by an unrelated spawn.
+- Proposed spatial memory stores known resource locations, recent disturbances, familiar routes and relevant associations with other animals or humans. Memory detail should be proportional to species and simulation scope.
+- Learned associations may influence avoidance, curiosity or familiarity. Do not equate animal cognition with human linguistic beliefs or give animals the full human cultural system.
+- Movement must respect terrain, obstacles, water, physical capability and actual travel duration. Navigation changes when construction, excavation or environmental processes alter accessibility.
+- Social animals may form groups with membership, cohesion and movement behavior. Solitary species need not use herd logic. Group state cannot override every individual need.
+- Seasonal migration may arise from resource availability and species-specific routines. Migration is actual movement or a documented aggregate transition, not unconditional teleportation.
+- Acceptance: disturbance changes future habitat use; a blocked route requires replanning; group membership persists; an animal can relocate to another resource; seasonal movement does not duplicate population counts.
+
+### 11. Food webs, reproduction and population dynamics
+
+- Model ecological relationships at a suitable abstraction: plants and other food resources support consumers; animal populations affect vegetation and one another; mortality and decomposition return material to environmental processes where represented.
+- Species definitions may include broad diet categories and ecological dependencies. Avoid simulating every organism individually where it contributes no meaningful gameplay or ecological outcome.
+- Reproduction requires compatible biological conditions, life stage and relevant population or individual state. Offspring have distinct identity where individually represented and contribute to population accounting exactly once.
+- Age, environmental stress, resource scarcity and other modeled conditions influence survival. Keep death distinct from region unloading or representation changes.
+- Local depletion may reduce future population availability. Recovery requires reproduction, migration or other legitimate ecological processes. Avoid automatic replenishment solely because a player has left an area.
+- Population aggregation may track age cohorts, trait distributions, location ranges and resource demand. Materialization into individual animals must debit or reserve the corresponding aggregate population rather than create extra animals.
+- Preserve named, associated and otherwise significant animals across aggregation transitions. A population representation change must not reroll their identity or condition.
+- Exact carrying-capacity models, reproductive rates, predator-prey equations and extinction thresholds require species and region research plus gameplay tuning. Do not present proposed coefficients as historical or biological facts.
+- Acceptance: population births and deaths reconcile; resource depletion influences survival or movement; aggregate-to-individual transitions conserve counts; a locally depleted population does not reset on reload; significant animals retain identity.
+
+### 12. Taming, habituation, domestication and animal ownership
+
+- Distinguish wild status, habituation, individual familiarity or taming, and domesticated population status. These are separate biological and social concepts.
+- An individual animal may become familiar with particular people or places over time. A generic instant tame button is not the preferred architecture.
+- Familiarity and learned associations are individual. One person's relationship with an animal does not automatically transfer to every member of their household or culture.
+- Domestication occurs across generations through population-level changes and sustained human-animal relationships. Taming one individual does not domesticate the species.
+- Proposed lineage records distinguish inherited traits from learned behavior. Communities may eventually develop distinct domesticated populations or breeds. Exact trait model and historical species suitability remain open.
+- Ownership, association, responsibility for care and physical location remain independent. An animal is a living world entity, not simply a stackable inventory item.
+- Transfer of an animal between people or communities requires actual movement and a recognized transfer where applicable. Its age, condition, learned associations and lineage remain intact.
+- Animal care knowledge is learned and may vary between communities. Keep interaction mechanics abstract and species-appropriate; no real-world dangerous animal-handling procedures are required by this game specification.
+- Acceptance: familiarity persists with the relevant individual; ownership transfer does not reset biological state; one tamed animal does not change wild populations; domesticated traits emerge across generations; animal care consumes accounted resources.
+
+### 13. Animal products, agricultural labor and economic integration
+
+- Animals may contribute to the material economy through species-appropriate resources, labor or other relationships when the relevant content is introduced. Do not grant every species every possible use.
+- Resource outputs derive from actual biological state, elapsed time and relevant care conditions. A label such as livestock does not automatically generate unlimited products.
+- Distinguish renewable outputs, ordinary biological processes and terminal resource conversion. Preserve the animal's condition and account for material outputs without duplicating the animal.
+- Future agricultural labor and transport involving animals must use actual capability, equipment, terrain, time and condition. No abstract labor multiplier should bypass the physical world.
+- Household and community resource planning can account for animal care obligations, available supplies and expected outputs. Exact planning formulas remain open.
+- Animals and plant resources can enter trade networks through the existing ownership, exchange and delivery systems. Living cargo retains biological state during transit.
+- Acceptance: animal-associated outputs are accounted for; unavailable resources cannot be sold; care obligations persist; transfer preserves individual identity; economic records agree with biological and physical state.
+
+### 14. Soil, vegetation succession and land-use change
+
+- Terrain retains a persistent ecological layer in addition to physical geometry. Excavation, construction, clearing, cultivation and abandonment may change soil and vegetation conditions.
+- Clearing vegetation removes or damages actual plant instances and may alter local habitat, shade, moisture and resource availability. Do not merely swap a decorative biome texture while leaving the ecological state unchanged.
+- Proposed vegetation succession model allows suitable plants to establish in disturbed or abandoned areas over time. Recovery depends on available propagules, soil, climate and disturbance, not a fixed universal regrowth timer.
+- Forest recovery is not necessarily immediate or identical to the original forest. Different vegetation stages may appear as environmental conditions and population composition change.
+- Soil degradation or recovery may arise from modeled land use, vegetation cover, water movement and agricultural practices. Exact erosion and nutrient models remain open.
+- Roads, buildings and excavations affect available habitat and movement. Plants may gradually reclaim suitable abandoned spaces while physical structures deteriorate according to their own material rules.
+- Land ownership does not prevent natural processes. A claimed plot may become overgrown if unused; an unclaimed area may be ecologically productive.
+- Acceptance: cleared vegetation does not reappear without legitimate growth; abandoned land changes over time; soil state survives save/load; construction affects habitat; ecological recovery does not erase historical terrain edits.
+
+### 15. Water, hydrology and environmental construction
+
+- Water is an environmental resource with location, availability and movement or storage behavior appropriate to the selected simulation abstraction.
+- Distinguish rainfall, surface water, soil moisture and stored water. A change in one may influence another through documented processes rather than arbitrary global updates.
+- Physical construction can alter water distribution. A branch assembly used as a dam or barrier retains its actual material composition, permeability and structural state. Do not introduce a separate magical dam item that ignores geometry.
+- Proposed hydrology uses bounded regional flow and storage calculations with local detail near relevant construction. Exact fluid solver, resolution and performance budget remain open.
+- Water barriers may redirect, slow or partially obstruct modeled flow depending on coverage, permeability and support. Changes must affect relevant upstream and downstream conditions consistently within the abstraction.
+- Rain interception by roofs and vegetation remains distinct from absolute waterproofing. Indirect drips and runoff may affect nearby soil or storage.
+- Water availability influences plant growth, animal habitat, settlement location and agricultural decisions. NPCs use their own observed or communicated knowledge of water sources.
+- Avoid claiming engineering-grade flood or fluid accuracy. This is a coherent gameplay model; detailed real-world construction or hazardous water-control procedures are outside the specification.
+- Acceptance: a physical barrier changes modeled water distribution where supported; removing it updates the result; water storage and consumption reconcile; rainfall affects soil moisture; altered water availability influences relevant ecological behavior.
+
+### 16. Weather, seasons, climate and astronomical consistency
+
+- Weather and seasons influence biological growth, resource availability, animal behavior, human needs, travel, agriculture and construction. They are not merely visual effects.
+- Use the authoritative simulation clock and solar model from the chronology requirements. Cultural calendar names represent time but do not determine the physical season independently.
+- Proposed weather state includes precipitation, temperature, wind, cloud cover and relevant regional conditions. Exact climate model, forecast behavior and event frequencies require geography and gameplay decisions.
+- Seasonal daylight varies with latitude and time of year. Plant and animal responses may depend on daylight, temperature and resource conditions according to species definitions.
+- Weather affects soil moisture, exposed materials, visibility, shadow observations and travel conditions. Keep shared environmental inputs consistent across subsystems.
+- A nomadic community may develop recurring seasonal movement patterns through observation, memory and collective decisions. Do not force every mobile group into the same migration schedule.
+- Agricultural communities may develop planting, harvest and storage traditions based on observed seasonal patterns. Cultural calendars and ecological knowledge can support these practices without granting perfect forecasts.
+- Distant regions need coherent weather histories or equivalent interval summaries so growth and resource changes do not depend on whether a player was present to render rain.
+- Acceptance: seasonal changes affect actual resources; cultural calendar conversion does not alter weather; offscreen growth accounts for environmental conditions; shadow visibility responds to clouds; seasonal migration follows actual needs and learned routines.
+
+### 17. Food availability, preservation and ecological resource chains
+
+- Food originates from actual plants, animals or other defined sources. Gathering, harvest, processing, storage and consumption are separate accounted activities.
+- Preserve existing food-storage requirements, including underground storage, drying, smoking, salting and other historically relevant preservation concepts at an appropriate abstract game level. Exact real-world food-safety procedures are not part of this specification.
+- Food condition depends on time, material properties, storage environment and processing state. A cellar is not automatically a modern refrigerator; its effect depends on the modeled environment.
+- Surplus can support households, trade, specialization and settlement growth, but does not automatically spawn population or guarantee political development.
+- Seasonal shortages may influence NPC decisions about storage, exchange, travel and cultivation. Individuals and households respond according to their knowledge, resources and relationships.
+- Waste and spoilage must be accounted for. A spoiled item cannot simultaneously remain an unchanged edible stock entry. Decomposition may contribute to environmental processes where supported.
+- Proposed resource chain records connect origin, harvest, processing, storage, transfer and consumption without exposing every historical detail to characters who never learned it.
+- Acceptance: food stock reflects actual harvest; preservation changes modeled condition rather than duplicating food; shortages affect planning; storage remains physical; economic and ecological accounting reconcile.
+
+### 18. NPC agricultural reasoning, discovery and cultural development
+
+- NPCs may observe plants and animals, remember resource locations, compare outcomes, experiment with cultivation and communicate discoveries. They must not receive global ecological knowledge simply because the engine stores it.
+- A person may learn that relocating a wild plant near their home reduces travel effort. Successful and failed transplants provide evidence; the individual may revise their understanding after repeated experiences.
+- Another person may notice natural seedlings and develop a separate understanding of reproduction. The two discoveries can spread independently through conversations and demonstrations.
+- Proposed agricultural memory records include observed species or locally recognized category, location, season, action, outcome, source and uncertainty. Characters may use local names rather than engine taxonomy.
+- A person can believe an incorrect explanation for a failed crop. Subjective belief remains separate from authoritative soil, weather and biological state. Later evidence or teaching may revise it.
+- Repeated practices can become cultural traditions: seasonal gatherings, shared cultivation routines, preferred crops, communal storage or land-use conventions. Adoption follows the existing individual cultural lifecycle.
+- Agricultural occupations emerge from actual recurring work and skill. A farmer label does not create crops or bypass the need for care, time and resources.
+- Player influence follows the same rules. An unfamiliar cultivation practice may be observed, copied, rejected or modified by neighbors without granting the player special civilization-control authority.
+- Acceptance: an NPC independently relocates a plant; another learns seed propagation separately; failed experiments persist as personal evidence; a technique spreads only through communication or observation; cultural adoption does not bypass biology.
+
+### 19. Environmental history, cartography and generational continuity
+
+- The landscape has a persistent history independent of individual characters. Forests, fields, watercourses, settlements, roads and abandoned structures may change through accumulated natural and human activity.
+- Preserve actual terrain edits and significant ecological transitions across death, succession, save/load and future-era updates. A new character enters the existing world, not a regenerated landscape.
+- Proposed environmental history records significant land-use changes, vegetation transitions, water changes, population shifts and associated human activities where known. Avoid recording every routine growth tick as a permanent historical event.
+- Distinguish authoritative history from personal or cultural accounts. A descendant may know a former forest only through a story, map, artifact or visible remnant.
+- The minimap and physical cartography systems should reflect actual world geometry and visible vegetation at their appropriate update cadence. Older physical maps may retain historical information according to the established map-knowledge rules.
+- Example: the original player builds a log house in a forest. Later generations clear portions of the area, establish fields and develop a settlement. Centuries later, the original site may be a garden, ruin or part of a city. None of these transitions is mandatory or scripted.
+- A region may also remain largely unchanged, recover after abandonment or develop in an unexpected direction. Historical progression does not require universal urbanization.
+- Acceptance: environmental changes survive character death; historical maps and current geometry can differ; a descendant does not automatically know the original landscape; abandoned settlements can change naturally; no era update resets ecology.
+
+### 20. Simulation detail, performance and save contracts
+
+- The mature world cannot require full-resolution individual physics and AI for every plant and animal at all times. Use explicit representation tiers while preserving authoritative state and conservation.
+- Proposed tiers: active individual simulation near relevant activity; simplified individual simulation for persistent significant entities; aggregated ecological populations and interval processes for distant ordinary organisms.
+- Representation transitions must preserve identity for significant individuals, population counts, material resources, elapsed time and committed outcomes. Do not treat unloading as death or loading as reproduction.
+- Plant growth may use interval integration or accumulated environmental exposure. Transplant deadlines and establishment episodes require sufficient timestamp precision to preserve the approved two-hour rule.
+- Animal behavior may use lightweight event-driven decisions rather than per-frame deliberation. Shared species behavior and cached habitat information can reduce repeated computation without merging individual memory.
+- Save records include species references, individual or aggregate state, location, lineage where represented, biological conditions, pending lifecycle events, transplant episodes, environmental history and last processed simulation intervals.
+- Derived visual assets, vegetation meshes, navigation caches and habitat summaries can be rebuilt from authoritative state. A cached tree image is not proof that a living tree remains present.
+- Proposed diagnostics expose population reconciliation, ecological interval ownership, growth updates, resource flows, transplant risk evaluation and representation transitions. Debug views are not ordinary character knowledge.
+- Performance budgets, update frequency, region size and aggregation thresholds remain open until engine prototypes and actual profiling. Do not claim large-world performance from a specification alone.
+- Acceptance: active and distant simulations conserve population and resources; pending transplant episodes survive reload; no duplicate time advancement; significant animal identity persists; visual caches reflect current authoritative state.
+
+### 21. First-build scope and mature ecological expansion
+
+- Preserve the approved nine human NPCs. No new human population count is introduced. Animal and plant counts are separate content and performance decisions.
+- Proposed first-build ecological foundation: a small coherent species roster suited to the starting grassy/sandy region; persistent wild plants; basic plant growth and reproduction; approved uprooting/transplanting; simple environmental care factors; finite harvest resources; basic animal needs and movement; weather and time integration; save/load.
+- First-build species and asset choices require actual historical/ecological research after geography is selected. Use consistent low-poly textured assets and growth-stage representations rather than unrelated visual styles.
+- The initial release is a functional foundation, not a disposable demo. Data contracts should permit later soil detail, crop varieties, animal domestication, migration, hydrology and environmental history without replacing the core world model.
+- Proposed subsequent milestones may expand species diversity, agriculture, inheritance, seasonal behavior, population aggregation, water interaction, domestication and long-term environmental change. Exact ordering is not approved.
+- Full ecosystem simulation, advanced breeding, detailed fluid behavior, centuries of environmental history and mature agricultural institutions are not automatically first-build deliverables.
+- Every milestone should preserve existing saves or provide explicit tested migrations. Adding a new species or plant stage must not silently change existing entities into unrelated definitions.
+- Release verification requires actual engine execution, not only compilation or a specification checklist. Measure observed outcomes, persistence and performance before declaring a subsystem complete.
+
+### 22. Integrated ecological regression and acceptance register
+
+The following identifiers are proposed traceability labels, not existing or executed tests. Each eventual fixture should document initial state, action, elapsed time, authoritative changes, derived visual changes, persistence result and observed failures.
+
+- ECO-LIFE-01: wild plant grows through a controlled interval without player presence; active and distant execution agree within the documented abstraction.
+- ECO-LIFE-02: partial harvest reduces available plant material without duplicating the parent or output.
+- ECO-LIFE-03: natural reproduction creates accounted offspring without human agricultural knowledge.
+- TRANS-01: uproot an immature plant before seed production; preserve ID, age, stage and condition.
+- TRANS-02: replant within two in-game hours; verify eligibility uses simulation time.
+- TRANS-03: attempt replanting after the deadline; ordinary successful-transplant path is unavailable.
+- TRANS-04: save, reload, transfer possession and change regions while uprooted; deadline remains unchanged.
+- TRANS-05: evaluate a statistically sufficient baseline sample; fatal shock approximates 50 percent under reference conditions.
+- TRANS-06: worsen modeled care conditions; risk is nondecreasing and bounded.
+- TRANS-07: reload during establishment; committed random threshold or outcome is unchanged.
+- TRANS-08: successful transplant retains maturity and resumes ordinary growth rather than becoming a seedling.
+- TRANS-09: NPC and player attempts with equivalent modeled conditions follow the same biological rules.
+- AGR-01: learn transplanting without seed propagation; verify independent knowledge records.
+- AGR-02: learn seed propagation independently; planting consumes actual reproductive material and creates a distinct offspring.
+- AGR-03: compare plants under different modeled soil, moisture and light conditions; growth reflects suitability.
+- AGR-04: abandon a cultivated plot; biological and environmental changes continue.
+- AGR-05: harvest and store food; reconcile resource quantities, condition and ownership.
+- GEN-01: produce plant offspring with bounded inherited variation; acquired stress is not automatically inherited.
+- GEN-02: preserve distinct cultivated lineages across trade, migration and save/load.
+- ANI-01: animal needs influence movement toward a known accessible resource.
+- ANI-02: disturb a familiar habitat; animal changes behavior without disappearing or duplicating.
+- ANI-03: two animals of the same species retain different learned associations.
+- ANI-04: individual familiarity changes without converting the entire species to domesticated status.
+- ANI-05: offspring and mortality reconcile population counts.
+- ANI-06: transfer an associated animal; preserve identity, condition, lineage and actual location.
+- ANI-07: aggregate and rematerialize a distant population; preserve counts and significant individual records.
+- HAB-01: clear vegetation; local resources and habitat state change without unconditional respawn.
+- HAB-02: allow abandoned land to recover through legitimate ecological processes.
+- HYD-01: modify a physical water barrier; modeled distribution responds to geometry and permeability.
+- HYD-02: remove the barrier; affected environmental state updates without duplicating stored water.
+- WTH-01: rainfall affects soil and exposed materials consistently.
+- WTH-02: seasonal change influences plant growth and animal routines according to definitions.
+- WTH-03: switch cultural calendar representation; physical season and elapsed time remain unchanged.
+- NPC-AGR-01: NPC discovers a cultivation practice through observation and communicates it to another individual.
+- NPC-AGR-02: incorrect explanation of a failed crop persists as belief without altering authoritative biological state.
+- NPC-AGR-03: agricultural tradition spreads through actual adoption and teaching rather than global unlock.
+- HIST-ECO-01: clear, cultivate, abandon and revisit a region across character succession; terrain and ecological history persist.
+- HIST-ECO-02: compare an older physical map with current landscape; preserve the distinction between recorded knowledge and current geometry.
+- PERF-ECO-01: compare active and distant interval execution for controlled growth, population and resource scenarios.
+- PERF-ECO-02: interrupted save and reload preserve pending lifecycle events and prevent duplicated intervals.
+- PERF-ECO-03: profile actual engine scenes with representative vegetation and animals; document measured bottlenecks before setting supported population budgets.
+
+### 23. Decision register and integration boundaries
+
+- Confirmed: independent nature simulation; individual animal behavior and needs; distinction between individual taming and population domestication; plant growth and natural reproduction; agricultural discovery; seasonal and environmental consequences; persistent landscape history; uprooting before seeds; two-in-game-hour replanting window; 50 percent baseline fatal transplant shock; increased risk with poorer care.
+- Proposed, not finalized: exact transplant deadline boundary handling, establishment duration, risk penalties, probability implementation, species-specific adjustments, whether excellent care may later reduce baseline risk, soil model, hydrology solver, inheritance algorithms, animal behavior architecture, species roster, aggregation thresholds and ecological performance budgets.
+- Preserve prior open decisions on engine selection, calendar epoch, day length, time acceleration and first-build feature allocation. The two-hour transplant window is simulated time regardless of the eventual real-time conversion.
+- Preserve the approved inventory, HUD, physical assembly, knowledge tree, Recipe Book, Crafting Book, NPC core/individual separation, succession, cultural and economic contracts. Ecology extends these systems rather than replacing them.
+- Historical accuracy requires subsequent source research once geography, chronology and species choices are selected. No external botanical, zoological or historical verification is claimed in this pass.
+- This comprehensive update is documentation only. No gameplay source code, asset acquisition, engine implementation, runtime tests or performance measurements were performed.
+
