@@ -24,7 +24,7 @@ public sealed class MeshData
     }
     private static bool Finite(Vector3 v) => float.IsFinite(v.X) && float.IsFinite(v.Y) && float.IsFinite(v.Z);
 }
-public sealed record SurfaceMaterial(string Key, string? ColorTexture, string? NormalTexture);
+public sealed record SurfaceMaterial(string Key, string? ColorTexture, string? NormalTexture, byte Red = 180, byte Green = 170, byte Blue = 150);
 public sealed record VisualAsset(string AssetKey, MeshData Mesh, SurfaceMaterial Material);
 public sealed class VisualCatalog
 {
