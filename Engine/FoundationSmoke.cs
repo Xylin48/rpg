@@ -29,6 +29,7 @@ public static class FoundationSmoke
                     loop.Backlog != TimeSpan.FromMilliseconds(5))
                     throw new InvalidOperationException("Fixed step scheduling failed.");
             }
+            world.Rotate(id, new Position(.1,.2,.3));
             var path = Path.Combine(directory, "world.json");
             WorldStore.Save(path, world);
             var loaded = WorldStore.Load(path);
@@ -54,7 +55,7 @@ public static class FoundationSmoke
             var scene = new RenderScene(visuals);
             var frame = scene.Capture(loaded);
             loaded.Move(id, new Position(2,2,3));
-            if (frame.Instances.Count != 1 || frame.Instances[0].EntityId != id ||
+            if (frame.Instances.Count != 1 || frame.Instances[0].EntityId != id || frame.Instances[0].Rotation != new Position(.1,.2,.3) ||
                 frame.Instances[0].Position != new Position(1,2,3) ||
                 scene.Capture(loaded).Instances[0].Position != new Position(2,2,3))
                 throw new InvalidOperationException("Render snapshot failed.");
